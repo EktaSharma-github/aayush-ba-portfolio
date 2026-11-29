@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TeamSphere HR SaaS · Aayush Bhasker</title>
+<meta name="description" content="TeamSphere: a multi-company HR SaaS founded by Aayush Bhasker. Employees, attendance, leave, payroll, billing and an AI assistant, with 96 passing tests. Live app and demo.">
+<link rel="canonical" href="https://aayush-ba-portfolio.aayush-bhasker.workers.dev/teamsphere.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aayush Bhasker · Portfolio">
+<meta property="og:title" content="TeamSphere: HR SaaS for growing Indian teams · Aayush Bhasker"><meta property="og:description" content="Founder project: multi-company HR web app with payroll, leave, attendance, UPI billing and an AI assistant. Live on Render.">
+<meta property="og:url" content="https://aayush-ba-portfolio.aayush-bhasker.workers.dev/teamsphere.html"><meta property="og:image" content="https://aayush-ba-portfolio.aayush-bhasker.workers.dev/teamsphere/landing.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aayush-ba-portfolio.aayush-bhasker.workers.dev/teamsphere/landing.webp">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css?v=64952b2e">
+<style>
+/* TeamSphere: the product itself is the picture. Hero: a browser frame with switchable real screens and a phone beside it.
+   Below: role switcher, pricing and payroll calculators that mirror the app's own code, then architecture and quality. */
+.teal{--c:#14b8a6}
+.showcase{position:relative;margin-top:34px;padding-bottom:20px}
+.browser{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0d1426;box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04);margin-right:min(14%,170px)}
+.bbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.url{flex:1;margin-left:10px;font-size:12.5px;color:#a3afcc;background:rgba(255,255,255,.06);border-radius:8px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen{position:relative;aspect-ratio:16/10;background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease);transform:scale(1.015)}
+.screen img.on{opacity:1;transform:none}
+.phone{position:absolute;right:0;bottom:0;width:min(23%,250px);border-radius:28px;padding:8px;background:#0b0f1c;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.phone img{display:block;width:100%;height:auto;border-radius:21px}
+@media(prefers-reduced-motion:no-preference){.phone{animation:float 6s ease-in-out infinite}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tabs button[aria-pressed=true]{background:#14b8a6;border-color:#14b8a6;box-shadow:0 6px 18px -8px #14b8a6}
+.cap{color:#b8c2dc;font-size:15px;margin:12px 0 0;min-height:1.6em}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mod h3{display:flex;align-items:center;gap:10px}
+.mod h3 i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.02em;font-family:var(--display);color:#fff;background:linear-gradient(135deg,var(--blue),#14b8a6);flex:none}
+.mod p{margin:0;color:var(--mute);font-size:15px}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.perm td:first-child{font-weight:600}
+.yes{color:var(--green);font-weight:700}.no{color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.inp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inp label{font-size:13.5px;font-weight:600;display:block;margin-bottom:4px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.05}
+.lines{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:15px;margin-top:12px}
+.lines span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.lines .t{border-top:1px solid var(--rule);padding-top:8px;font-weight:700}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;position:relative}
+.node{border-radius:16px;padding:16px;background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);position:relative}
+.node b{display:block;font-family:var(--display);font-size:16px;margin-bottom:4px}
+.node span{font-size:13.5px;color:var(--mute)}
+.node:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:800;z-index:2}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+.tests .hbar i{background:linear-gradient(90deg,var(--green),#14b8a6)}
+.ctas .btn.teal{background:#14b8a6;color:#fff;box-shadow:0 10px 30px -10px #14b8a6}
+.ctas .btn.teal:hover{color:#fff;transform:translateY(-2px)}
+@media(max-width:1000px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.node:nth-child(2)::after{display:none}}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mods,.arch{grid-template-columns:minmax(0,1fr)}.node::after{display:none}.browser{margin-right:0}.phone{display:none}.inp{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head><body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div><span class="eyebrow">Founder project · Live product</span>
+    <h1>TeamSphere: HR software I founded for growing Indian teams</h1>
+    <p class="lede">A multi-company HR SaaS. Any company signs up, brands it with its own name, logo and colour, and runs employees, attendance, leave, holidays and payroll, with role-based access and an AI assistant that answers in English or Hindi.</p>
+    <div class="ctas">
+      <a class="btn teal" href="https://hrms-l6ho.onrender.com" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="btn ghost" href="https://ektasharma-github.github.io/HRMS/" target="_blank" rel="noopener">Try the demo ↗</a>
+      <a class="btn ghost" href="https://hrms-l6ho.onrender.com/walkthrough/" target="_blank" rel="noopener">Walkthrough ↗</a>
+    </div>
+    <p class="note" style="margin-top:12px;color:#8f9bbb">The live app runs on a free plan and sleeps when idle, so the first visit can take about a minute. The demo runs entirely in your browser with one-click sample accounts.</p></div>
+    <div class="facts">
+      <div class="fact"><b>96</b><span>automated tests, all passing</span></div>
+      <div class="fact"><b>59</b><span>API endpoints across 15 modules</span></div>
+      <div class="fact"><b>4</b><span>roles: Admin, HR, Manager, Employee</span></div>
+    </div>
+  </div>
+  <div class="showcase">
+    <div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="url" id="url">hrms-l6ho.onrender.com/</span></div>
+      <div class="screen" id="screen"></div></div>
+    <div class="phone"><img src="teamsphere/phone.webp" width="520" height="1125" alt="TeamSphere home screen on a phone with live IST clock and check-in"></div>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Product screens"></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="note" style="color:#8f9bbb">Screens from the live app using the fictional Nimbus Analytics demo company.</p>
+</div></header>
+
+<section class="band sec" style="--c:#14b8a6"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>From an idea to a product companies can buy</h2><p class="lede">Most small Indian companies run HR on spreadsheets and WhatsApp. I set out to give them affordable HR software built for how Indian teams work, then specified, prioritised and shipped it module by module.</p></div></div>
+  <div class="mods" id="mods"></div>
+</div></section>
+
+<section class="band sec" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Who sees what: access rules as a product requirement</h2><p class="lede">Permissions were designed before screens. Pick a role to see its access; the server enforces every line, and ids from another company behave as if they don’t exist.</p></div></div>
+  <div class="roles" id="roles"></div>
+  <div class="scroll"><table class="perm stack"><thead><tr><th>Capability</th><th>Access</th><th>Rule</th></tr></thead><tbody id="perm"></tbody></table></div>
+</div></section>
+
+<section class="band sec" style="--c:var(--amber)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Business rules you can try</h2><p class="lede">Both calculators use the same formulas as TeamSphere’s code: the pricing quote from <code>services/pricing.ts</code> and the payslip from <code>services/payrollCalc.ts</code>.</p></div></div>
+  <div class="calc">
+    <div class="card"><h3>Pricing quote</h3>
+      <div class="inp" style="margin-top:10px"><div><label for="emp">Active employees: <span id="empv"></span></label><input type="range" id="emp" min="1" max="200" value="25"></div>
+        <div><label>Billing period</label><div class="chips" id="per"><button data-p="MONTHLY" aria-pressed="false">Monthly</button><button data-p="YEARLY" aria-pressed="true">Yearly</button></div></div>
+        <div><label for="cpn">Coupon discount (%)</label><input id="cpn" type="number" min="0" max="100" value="0"></div>
+        <div><label for="gst">GST (%)</label><input id="gst" type="number" min="0" max="28" value="0"></div></div>
+      <p class="big" id="qtot" style="margin:18px 0 0"></p><p class="note" id="qsub"></p>
+      <div class="lines" id="qlines"></div>
+      <p class="note" style="margin-top:10px">Defaults are the app’s settings: ₹59 per employee a month, ₹499 minimum, yearly plans charge 10 months for 12, 14-day free trial.</p></div>
+    <div class="card"><h3>Monthly payslip</h3>
+      <div class="inp" style="margin-top:10px">
+        <div><label for="basic">Basic (₹)</label><input id="basic" type="number" value="50000" min="0"></div>
+        <div><label for="hra">HRA (₹)</label><input id="hra" type="number" value="20000" min="0"></div>
+        <div><label for="allow">Allowances (₹)</label><input id="allow" type="number" value="10000" min="0"></div>
+        <div><label for="pf">PF (% of basic)</label><input id="pf" type="number" value="12" min="0" max="100"></div>
+        <div><label for="tax">Tax (% of taxable)</label><input id="tax" type="number" value="10" min="0" max="100"></div>
+        <div><label for="wd">Working days / unpaid days</label><div style="display:flex;gap:8px"><input id="wd" type="number" value="21" min="1" max="31"><input id="ud" type="number" value="1.5" step="0.5" min="0" max="31"></div></div></div>
+      <p class="big" id="net" style="margin:18px 0 0"></p><p class="note">Net pay. Working days exclude weekends and public holidays; an unpaid half day counts as 0.5.</p>
+      <div class="lines" id="plines"></div></div>
+  </div>
+</div></section>
+
+<section class="band sec" style="--c:var(--green)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Built to be trusted with salary data</h2><p class="lede">One codebase serves the live app, a browser-only demo and the walkthrough. Every company’s data is walled off, and the tests prove it endpoint by endpoint.</p></div></div>
+  <div class="arch">
+    <div class="node"><b>React 19 web app</b><span>Vite, React Router, dark mode, phone layouts, printable payslips</span></div>
+    <div class="node"><b>Express 5 API</b><span>TypeScript, JWT auth, bcrypt, zod validation, helmet, login rate limits</span></div>
+    <div class="node"><b>Turso / SQLite</b><span>24 tables, every row tagged with company_id, migrations on deploy</span></div>
+    <div class="node"><b>Services</b><span>Render hosting, UPI and Razorpay billing, AI via Groq, Gemini or Claude</span></div>
+  </div>
+  <div class="grid2" style="margin-top:26px">
+    <div class="tests"><h3>Test suite: 96 tests in 8 files, all passing</h3><div id="tests"></div></div>
+    <div><h3>Stack</h3><div class="stack" id="stack"></div>
+      <h3 style="margin-top:20px">What I did</h3><ul class="tight">
+        <li>Shaped the product: problem, target customers, pricing model and roadmap.</li>
+        <li>Wrote the business rules: leave counting, half days, approvals, loss of pay, trials and billing.</li>
+        <li>Designed role-based access and company isolation before any screen was built.</li>
+        <li>Took it from idea to a live product on Render with a Turso database, a browser demo and an illustrated walkthrough.</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">TeamSphere, founded by Aayush Bhasker. <a href="https://hrms-l6ho.onrender.com" target="_blank" rel="noopener">Live app</a> · <a href="https://ektasharma-github.github.io/HRMS/" target="_blank" rel="noopener">Demo</a> · <a href="index.html">Back to portfolio</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SCR=[['home','Home','/','Greeting with a live IST clock, one-tap check-in, who’s out this week, birthdays and work anniversaries.'],
+ ['approvals','Leave','/leaves','Full or half days, balances per leave type, and approvals routed to the right manager. Nobody approves their own.'],
+ ['payroll','Payroll','/payroll','One payroll run a month for every active employee, with PF, tax and loss of pay. Re-running recalculates.'],
+ ['payslip','Payslip','/payroll/payslips/48','Earnings and deductions in the company’s name, printable or saved as PDF.'],
+ ['org-chart','Org chart','/org-chart','The reporting tree, drawn from each person’s manager. Reporting cycles are rejected.'],
+ ['calendar','Team calendar','/calendar','Who’s out each day plus public holidays; leave type is shown only to people allowed to see it.'],
+ ['settings','Branding','/settings','Each company sets its name, logo, colour and time zone; the whole app follows the colour.'],
+ ['landing','Landing page','/','Companies sign up themselves and get a 14-day free trial, no card needed.']];
+let cur=0,timer=null;
+$('screen').innerHTML=SCR.map((s,k)=>`<img src="teamsphere/${s[0]}.webp" width="1600" height="1000" alt="TeamSphere ${s[1]} screen" ${k?'loading="lazy"':''} class="${k?'':'on'}">`).join('');
+const imgs=[...$('screen').children];
+const show=k=>{cur=k;imgs.forEach((im,i)=>im.classList.toggle('on',i===k));$('url').textContent='hrms-l6ho.onrender.com'+SCR[k][2];$('cap').textContent=SCR[k][3];$('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));};
+$('tabs').innerHTML=SCR.map((s,k)=>`<button data-k="${k}">${s[1]}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.k);clearInterval(timer);});
+show(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((cur+1)%SCR.length),5000);
+
+$('mods').innerHTML=[['EM','Employees & departments','Directory with filters; create an employee and login in one step; deactivating disables login at once.'],
+ ['AT','Attendance','One-click check-in and out in the company’s time zone, with hours worked and filtered history.'],
+ ['LV','Leave & holidays','Annual 18, sick 10, casual 6 and unpaid; half days; only working days count; holiday calendar by year.'],
+ ['₹','Payroll & payslips','Salary structures with basic, HRA, allowances, PF and tax; monthly runs; loss of pay for unpaid leave.'],
+ ['MC','Multi-company SaaS','Self sign-up, branding, per-company time zones; every query limited to the user’s company.'],
+ ['AI','AI assistant','Read-only answers in English or Hindi from the asker’s own data, with daily and per-minute limits.'],
+ ['BL','Billing','14-day trial, per-employee pricing, UPI payments verified in an owner console, Razorpay-ready, coupons.'],
+ ['PP','People & org','Company directory, private personal details, profile photos, org chart and team calendar.'],
+ ['UX','Everywhere','Responsive down to phones, dark mode, and a browser-only demo build for sales.']]
+ .map(m=>`<div class="card mod"><h3><i aria-hidden="true">${m[0]}</i>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
+
+const ROLES=['Admin','HR','Manager','Employee'];
+const P=[['See employee records',['Everyone','Everyone','Self and direct reports','Self only'],'Row-level scope on every list'],
+ ['Approve leave',['Anyone','Anyone','Direct reports','No'],'Never your own request'],
+ ['Run payroll and set salaries',['Yes','Yes','No','No'],'Managers never see salaries'],
+ ['View payslips',['All','All','Own only','Own only'],'Salary data: HR/Admin and the employee'],
+ ['Personal details (DOB, address)',['All','All','Own only','Own only'],'Colleagues see birthday day and month, never the year'],
+ ['Manage users and roles',['Yes','No','No','No'],'Role changes apply on the next request'],
+ ['Company branding and billing',['Yes','No','No','No'],'Admins only'],
+ ['Directory, org chart, calendar',['Yes','Yes','Yes','Yes'],'Work details only']];
+let role=2;
+const rRoles=()=>{$('roles').innerHTML=ROLES.map((r,k)=>`<button data-k="${k}" aria-pressed="${k===role}">${r}</button>`).join('');
+ $('perm').innerHTML=P.map(p=>{const v=p[1][role],ok=!/^No$/.test(v);return`<tr><td data-l="Capability">${p[0]}</td><td data-l="Access"><span class="${ok?'yes':'no'}">${ok?'✓ ':'✕ '}${v}</span></td><td data-l="Rule">${p[2]}</td></tr>`;}).join('');};
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){role=+b.dataset.k;rRoles();}});rRoles();
+
+let period='YEARLY';
+const q=()=>{const n=+$('emp').value,pct=Math.min(100,Math.max(0,+$('cpn').value||0)),g=Math.max(0,+$('gst').value||0);
+ const monthly=Math.max(499,n*59),mc=period==='YEARLY'?10:1,sub=monthly*mc,disc=sub*pct/100,gst=(sub-disc)*g/100,tot=sub-disc+gst;
+ $('empv').textContent=n;$('qtot').textContent=fmt(tot,2);$('qsub').textContent=period==='YEARLY'?`per year for 12 months · ${fmt(tot/12,0)} a month effective`:'per month';
+ $('qlines').innerHTML=[['Monthly charge',`${fmt(monthly)}${n*59<499?' (minimum)':''}`],['Months charged',period==='YEARLY'?'10 of 12':'1'],['Subtotal',fmt(sub,2)],['Coupon',pct?'−'+fmt(disc,2):'—'],['GST',g?fmt(gst,2):'—'],['Total',fmt(tot,2)]].map((l,i,a)=>`<span${i===a.length-1?' class="t"':''}>${l[0]}</span><span${i===a.length-1?' class="t"':''}>${l[1]}</span>`).join('');
+ $('per').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===period));};
+$('per').addEventListener('click',e=>{const b=e.target.closest('button');if(b){period=b.dataset.p;q();}});
+['emp','cpn','gst'].forEach(k=>$(k).addEventListener('input',q));q();
+
+const r2=x=>Math.round(x*100)/100;
+const pay=()=>{const v=k=>Math.max(0,+$(k).value||0);const basic=v('basic'),hra=v('hra'),al=v('allow'),pf=v('pf'),tx=v('tax'),wd=Math.max(0,v('wd')),ud=v('ud');
+ const gross=basic+hra+al,unpaid=Math.min(ud,wd),ratio=wd>0?(wd-unpaid)/wd:0,lop=gross*(1-ratio),pfa=basic*ratio*pf/100,taxable=Math.max(0,gross-lop-pfa),taxa=taxable*tx/100,net=gross-lop-pfa-taxa;
+ $('net').textContent=fmt(r2(net),2);
+ $('plines').innerHTML=[['Gross (basic + HRA + allowances)',fmt(r2(gross),2)],[`Loss of pay (${unpaid} of ${wd} days)`,'−'+fmt(r2(lop),2)],[`PF ${pf}% of paid basic`,'−'+fmt(r2(pfa),2)],[`Tax ${tx}% of ${fmt(r2(taxable),0)}`,'−'+fmt(r2(taxa),2)],['Net pay',fmt(r2(net),2)]].map((l,i,a)=>`<span${i===a.length-1?' class="t"':''}>${l[0]}</span><span${i===a.length-1?' class="t"':''}>${l[1]}</span>`).join('');};
+['basic','hra','allow','pf','tax','wd','ud'].forEach(k=>$(k).addEventListener('input',pay));pay();
+
+const T=[['API and permissions',28],['Billing and payments',16],['AI assistant',11],['Company isolation',10],['Payroll maths',9],['Leave, holidays, people',9],['Demo company',4],['Database migrations',2]];
+$('tests').innerHTML=T.map(t=>`<div class="hbar"><span>${t[0]}</span><i style="width:${t[1]/28*100}%"></i><span class="num">${t[1]}</span></div>`).join('')+'<p class="note" style="margin-top:8px">Test cases per file, counted from the source; parameterised cases expand to 96 runs. Vitest + Supertest on an in-memory database.</p>';
+$('stack').innerHTML=['TypeScript','React 19','Vite','Node 22','Express 5','SQLite / libSQL','Turso','JWT','bcrypt','zod','helmet','Vitest','Supertest','Render','UPI','Razorpay','Groq / Gemini / Claude'].map(s=>`<span>${s}</span>`).join('');
+}
+</script>
+<script src="ui.js?v=942bd150" defer></script>
+</body></html>

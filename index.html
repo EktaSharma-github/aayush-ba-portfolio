@@ -53,6 +53,12 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
 .skills span:hover{border-color:var(--blue);transform:translateY(-2px)}
 @media(max-width:860px){.rice{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}.lane>div:first-child{padding-bottom:0}.dumb{grid-template-columns:100px minmax(0,1fr) 54px}header.band .fig{min-height:520px}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.featshot{position:relative;display:block;padding:0 9% 6% 0}
+.featshot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule);box-shadow:0 30px 60px -30px rgba(10,20,50,.45);transition:transform .5s var(--ease)}
+.featshot .ph{position:absolute;right:0;bottom:0;width:24%;border-radius:18px;border:5px solid #0b0f1c}
+.featshot:hover img:first-child{transform:translateY(-4px)}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head><body>
 <header class="band"><div class="wrap">
@@ -81,6 +87,16 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
     <a class="card plink" href="automation.html" style="--c:var(--green)"><span class="tag">Python + AI</span><h3 style="margin-top:10px">Schedule validation automation</h3><p>A 2-hour daily check cut to 5 minutes, with the working code, a sample run and how I use AI in BA work.</p><b>Open project →</b></a>
     <a class="card plink" href="samast.html" style="--c:var(--amber)"><span class="tag">Punjab SLDC</span><h3 style="margin-top:10px">SAMAST go-live</h3><p>Settlement module chain, the open access portal flow, a DSM deviation checker and the go-live cutover checklist.</p><b>Open project →</b></a>
     <a class="card plink" href="renewables.html" style="--c:var(--red)"><span class="tag">Wind &amp; solar</span><h3 style="margin-top:10px">Renewable asset monitoring</h3><p>Plant dashboard with actual vs expected generation, CUF and performance ratio, and the alert rules I specified.</p><b>Open project →</b></a>
+  </div>
+</div></section>
+
+<section class="band sec" id="teamsphere"><div class="wrap">
+  <div class="feat">
+    <div><span class="tag" style="--c:#14b8a6">Founder project · Live product</span>
+      <h2 style="margin-top:12px">TeamSphere: HR software I founded for growing Indian teams</h2>
+      <p class="lede">A multi-company HR SaaS: employees, attendance, leave and holidays, payroll with loss of pay, UPI billing and an AI assistant in English or Hindi. 96 automated tests, live on Render.</p>
+      <div class="chips" style="margin-top:16px"><a class="btn primary" href="teamsphere.html">See the case study</a><a class="btn" style="border:1px solid var(--rule);color:var(--ink)" href="https://hrms-l6ho.onrender.com" target="_blank" rel="noopener">Open live app ↗</a></div></div>
+    <a class="featshot" href="teamsphere.html" aria-label="TeamSphere case study"><img src="teamsphere/home.webp" width="1600" height="1000" alt="TeamSphere home screen" loading="lazy"><img class="ph" src="teamsphere/phone.webp" width="520" height="1125" alt="" loading="lazy"></a>
   </div>
 </div></section>
 
@@ -293,5 +309,5 @@ $('methods').innerHTML=['BRD & FRS','Requirement understanding docs','Regulatory
 }
 </script>
 
-<script src="ui.js?v=488143ca" defer></script>
+<script src="ui.js?v=942bd150" defer></script>
 </body></html>

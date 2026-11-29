@@ -2,7 +2,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const page = (location.pathname.split('/').pop() || 'index.html').replace(/[?#].*$/, '') || 'index.html';
-  const LINKS = [['index.html#energy', 'Power & energy'], ['energy.html', 'EPM'], ['automation.html', 'Automation'], ['samast.html', 'SAMAST'], ['renewables.html', 'Renewables'], ['index.html#discover', 'Case study'], ['index.html#projects', 'Earlier work'], ['index.html#contact', 'Contact'], ['resume.html', 'Resume']];
+  const LINKS = [['energy.html', 'EPM'], ['teamsphere.html', 'TeamSphere'], ['automation.html', 'Automation'], ['samast.html', 'SAMAST'], ['renewables.html', 'Renewables'], ['index.html#projects', 'Earlier work'], ['index.html#contact', 'Contact'], ['resume.html', 'Resume']];
 
   // 1. Sticky glass nav
   const nav = document.createElement('nav');

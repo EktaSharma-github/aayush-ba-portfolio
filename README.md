@@ -4,6 +4,7 @@
 
 An interactive portfolio showing business analysis in the power & energy domain, AI-assisted automation, and earlier e-commerce and QA work.
 
+- **teamsphere.html** – TeamSphere, the HR SaaS founded by Aayush: product showcase, role access, pricing and payroll calculators, architecture and tests
 - **energy.html** – Energy Portfolio Management: merit order despatch simulator (URS, technical minimum, LL/UL price band, RE curtailment rules) across 96 blocks, BRD-style requirements, exchange timelines
 - **automation.html** – Schedule validation automation (2 h → 5 min) and AI in the BA workflow; code in `tools/`
 - **samast.html** – SAMAST for an SLDC: module chain, open access portal workflow, DSM settlement calculator (engine adapted from dsm-2024-settlement-engine, CERC DSM 2024 + three amendments), go-live cutover checklist
