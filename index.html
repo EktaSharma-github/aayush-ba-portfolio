@@ -59,6 +59,20 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
 .featshot .ph{position:absolute;right:0;bottom:0;width:24%;border-radius:18px;border:5px solid #0b0f1c}
 .featshot:hover img:first-child{transform:translateY(-4px)}
 @media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.me .facts{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+.me .fact{padding:12px 14px}
+.portrait{position:relative;margin:0;border-radius:26px;padding:3px;background:linear-gradient(150deg,var(--blue),var(--cyan) 45%,rgba(255,255,255,.08) 75%);box-shadow:0 30px 70px -30px color-mix(in srgb,var(--blue) 80%,transparent)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:446/558;object-fit:cover;border-radius:23px}
+.portrait figcaption{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff;padding:6px 12px;border-radius:999px;background:rgba(7,11,22,.6);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.portrait figcaption i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,178,106,.25)}
+@media(prefers-reduced-motion:no-preference){.portrait{animation:rise .8s var(--ease) both,bob 7s ease-in-out 1s infinite}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cpitch .who{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cpitch .who img{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 35%,transparent)}
+.cpitch .who b{display:block;color:#fff;font-family:var(--display);font-size:17px}.cpitch .who span{font-size:13.5px;color:#a3afcc}
+@media(max-width:860px){.me{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}}
+@media(max-width:600px){.me{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}.me .facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head><body>
 <header class="band"><div class="wrap">
@@ -69,10 +83,13 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
       <p class="lede">Business Analyst in the power &amp; energy domain, using AI and Python to deliver faster. Below: my current work at 50 Hertz on state utility platforms, then an end-to-end case study that walks every station of my BA practice. Based in Delhi, India.</p>
       <div class="ctas"><a class="btn primary" href="#energy">Explore power &amp; energy work</a><a class="btn ghost" href="#contact">Get in touch</a><a class="btn ghost" href="resume.html">View resume</a></div>
     </div>
+    <div class="me">
+    <figure class="portrait"><img src="aayush.webp" width="446" height="558" alt="Aayush Bhasker"><figcaption><i></i>Delhi, India</figcaption></figure>
     <div class="facts">
       <div class="fact"><b>7+ yrs</b><span>in IT: 5+ as a BA, 2 in QA</span></div>
       <div class="fact"><b>3</b><span>state DISCOMs on EPM, plus Punjab SLDC</span></div>
       <div class="fact"><b>2 h → 5 min</b><span>daily check automated with Python + AI</span></div>
+    </div>
     </div>
   </div>
   <div class="fig" id="metro"></div>
@@ -209,7 +226,7 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
 <section class="band contact" id="contact"><div class="wrap">
   <div class="cgrid">
     <div class="cpitch">
-      <span class="eyebrow">Contact</span>
+      <div class="who"><img src="aayush-avatar.webp" width="320" height="320" alt="Aayush Bhasker" loading="lazy"><div><b>Aayush Bhasker</b><span>Business Analyst · Delhi, India</span></div></div>
       <h2>Let’s talk about your next platform.</h2>
       <p class="lede">Power &amp; energy, utilities, or any product that needs clear requirements and faster delivery.</p>
       <a class="bigmail" href="mailto:aayush.bhasker11@gmail.com?subject=Business%20Analyst%20opportunity"><span>aayush.bhasker11@gmail.com</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
