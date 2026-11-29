@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manual QA Test Pack</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.st{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:4px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg));font-weight:700;padding:0;min-height:0;line-height:1.15;text-align:center}
+.st b{font-size:24px}
+.st span{font-size:12.5px;font-weight:600}
+.st[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.arrow{color:var(--mute);font-size:20px}
+.bug{border-left:5px solid var(--c);padding:10px 12px;background:var(--panel);border-radius:0 8px 8px 0;margin-bottom:8px}
+.report{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.report dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 12px;font-size:15px}
+.report dt{color:var(--mute)}
+.report dd{margin:0}
+ol{margin:0 0 12px;padding-left:20px}
+.matrix td,.matrix th{text-align:center}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.ok{color:var(--green);font-weight:800}
+</style></head><body>
+<header class="band" style="--c:var(--red)"><div class="wrap">
+  <a class="crumb" href="index.html">← Portfolio home</a>
+  <div class="top">
+    <div><h1>Web app QA: a full manual test pack</h1>
+    <p class="lede">My two years as a manual test engineer, shown as the artefacts I produced: test plan, cases, traceability, defect reports and weekly status. Tap a lifecycle state to see the defects in it.</p></div>
+    <div class="facts" id="kpis"></div>
+  </div>
+  <div class="grid2 split" style="margin-top:28px;align-items:start">
+    <div><h3 id="lchead">Defect lifecycle, release 2.3</h3><div class="flow" id="flow" style="margin-top:12px"></div><p class="note" style="margin-top:12px">Reopened defects return to Assigned; Rejected and Deferred are closed with a reason.</p></div>
+    <div id="buglist" aria-live="polite"></div>
+  </div>
+  <p class="note" style="margin-top:12px">Representative sample artefacts recreated for this portfolio; client data stays confidential.</p>
+</div></header>
+
+<section class="band sec" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Test plan: risk-based, with clear entry and exit criteria</h2><p class="lede">Agreed with the BA and dev lead before execution started.</p></div></div>
+  <div class="grid3">
+    <div class="card"><h3>Scope &amp; approach</h3><ul class="tight"><li>Functional, GUI, integration and regression</li><li>Exploratory sessions on each new build</li><li>Chrome, Firefox, Edge; Android and iOS browsers</li><li>Highest-risk modules tested first</li></ul></div>
+    <div class="card"><h3>Entry criteria</h3><ul class="tight"><li>Requirements signed off and reviewed</li><li>Build deployed to QA with release notes</li><li>Smoke suite passes</li><li>Test data loaded</li></ul></div>
+    <div class="card"><h3>Exit criteria</h3><ul class="tight"><li>100% of planned cases executed</li><li>No open Critical or High defects</li><li>≥ 95% pass rate</li><li>Regression suite green on final build</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band sec" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Test cases: filter by type</h2><p class="lede">Each case has preconditions, steps and an expected result, and traces back to a requirement.</p></div></div>
+  <div class="chips" id="types" style="margin-bottom:14px"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Req.</th><th>Priority</th><th>Status</th></tr></thead><tbody id="cases"></tbody></table></div>
+</div></section>
+
+<section class="band sec" style="--c:var(--red)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>A defect report developers can act on first time</h2><p class="lede">Reproducible steps, evidence, environment and root-cause notes, logged in JIRA.</p></div></div>
+  <div class="grid2">
+    <div class="report">
+      <h3>BUG-147: Order total ignores coupon after quantity change</h3>
+      <dl><dt>Severity</dt><dd><span class="tag" style="--c:var(--red)">High</span></dd><dt>Priority</dt><dd>P1</dd><dt>Environment</dt><dd>QA · build 2.3.0-rc2 · Chrome 119, Windows 11</dd><dt>Requirement</dt><dd>REQ-08 Coupons</dd><dt>Status</dt><dd>Fixed → Verified in rc3</dd></dl>
+      <h3>Steps to reproduce</h3>
+      <ol><li>Log in as test user qa_07</li><li>Add “Choco-chip box” (₹400) to cart</li><li>Apply coupon SAVE10, total shows ₹360</li><li>Change quantity from 1 to 2</li></ol>
+      <p><b>Expected:</b> total ₹720 (10% off ₹800).<br><b>Actual:</b> total ₹800; coupon label still shown.</p>
+      <p style="margin:0"><b>Root cause (dev):</b> quantity update re-prices the cart without re-running discount rules.</p>
+    </div>
+    <div>
+      <h3>Weekly status: open defects by severity</h3>
+      <div id="sev"></div>
+      <h3 style="margin-top:22px">Root causes found this release</h3>
+      <div id="rc"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" style="--c:var(--green)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Traceability matrix: every requirement has a test</h2><p class="lede">Requirements against test types; gaps are visible before sign-off, not after.</p></div></div>
+  <div class="scroll"><table class="matrix"><thead><tr><th>Requirement</th><th>Functional</th><th>GUI</th><th>Integration</th><th>Regression</th><th>Compat.</th></tr></thead><tbody id="rtm"></tbody></table></div>
+</div></section>
+
+<footer class="band sec"><div class="wrap">Methods shown: STLC, test planning, test case design, exploratory testing, defect life cycle, JIRA reporting, RTM, regression and compatibility testing. <a href="index.html">Back to portfolio</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const bugs=[['BUG-147','Order total ignores coupon after quantity change','High','Closed'],['BUG-151','Date picker overlaps footer on iPhone SE','Low','Closed'],['BUG-152','Password reset email sent twice','Medium','Closed'],['BUG-155','Search returns deleted products','High','Fixed'],['BUG-158','Session not cleared on logout in Firefox','Critical','Assigned'],['BUG-160','Address field accepts 500+ characters','Medium','Open'],['BUG-161','Order history sorts oldest first','Low','Rejected'],['BUG-162','Invoice PDF missing GST number','High','Reopened'],['BUG-163','Export to CSV breaks on commas','Medium','Fixed'],['BUG-164','Tooltip text truncated in Edge','Low','Deferred'],['BUG-166','Cart badge count lags by one','Medium','Assigned'],['BUG-168','Payment timeout shows blank page','Critical','Open'],['BUG-170','Profile photo upload over 2 MB fails silently','Medium','Closed'],['BUG-171','Promo banner links to 404','Low','Closed']];
+const states=[['Open','var(--red)'],['Assigned','var(--amber)'],['Fixed','var(--blue)'],['Reopened','var(--red)'],['Closed','var(--green)'],['Rejected','var(--mute)'],['Deferred','var(--mute)']];
+const sc={Critical:'var(--red)',High:'var(--red)',Medium:'var(--amber)',Low:'var(--mute)'};
+let pick='Open';
+const render=()=>{const max=Math.max(...states.map(s=>bugs.filter(b=>b[3]===s[0]).length));
+ $('flow').innerHTML=states.map(([s,c],k)=>{const n=bugs.filter(b=>b[3]===s).length,d=Math.round(78+n/max*38);return`${k&&k<5?'<span class="arrow" aria-hidden="true">→</span>':k>=5?'<span class="arrow" aria-hidden="true">·</span>':''}<button class="st" style="--c:${c};width:${d}px;height:${d}px" aria-pressed="${s===pick}" data-s="${s}"><b>${n}</b><span>${s}</span></button>`;}).join('');
+ const list=bugs.filter(b=>b[3]===pick);
+ $('buglist').innerHTML=`<h3>${pick}: ${list.length} defect${list.length===1?'':'s'}</h3>`+list.map(b=>`<div class="bug" style="--c:${sc[b[2]]}"><b>${b[0]}</b> <span class="tag" style="--c:${sc[b[2]]}">${b[2]}</span><br>${b[1]}</div>`).join('');};
+$('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.s;render();}});
+render();
+const cases=[['TC-001','Login with valid credentials','Functional','REQ-01','High','Pass'],['TC-002','Login locked after 5 failed attempts','Functional','REQ-01','High','Pass'],['TC-014','Coupon recalculates on quantity change','Functional','REQ-08','High','Fail'],['TC-021','Buttons and fonts match style guide','GUI','REQ-12','Low','Pass'],['TC-022','Layout at 320px width','GUI','REQ-12','Medium','Pass'],['TC-030','Order syncs to inventory service','Integration','REQ-09','High','Pass'],['TC-031','Payment gateway timeout handled','Integration','REQ-10','Critical','Fail'],['TC-040','Checkout flow on Safari iOS','Compatibility','REQ-15','Medium','Pass'],['TC-041','Checkout flow on Edge','Compatibility','REQ-15','Medium','Blocked'],['TC-050','Full regression: account module','Regression','REQ-01–04','High','Pass'],['TC-051','Full regression: cart & checkout','Regression','REQ-07–10','High','Pass']];
+let ty='All';const types=['All',...new Set(cases.map(c=>c[2]))];
+const rc=()=>{$('types').innerHTML=types.map(t=>`<button data-t="${t}" aria-pressed="${t===ty}">${t}</button>`).join('');
+ $('cases').innerHTML=cases.filter(c=>ty==='All'||c[2]===ty).map(c=>`<tr>${['ID','Title','Type','Req.','Priority','Status'].map((l,k)=>`<td data-l="${l}">${k===0?'<b>'+c[k]+'</b>':k===5?`<span class="tag" style="--c:${c[k]==='Pass'?'var(--green)':c[k]==='Fail'?'var(--red)':'var(--amber)'}">${c[k]}</span>`:c[k]}</td>`).join('')}</tr>`).join('');};
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ty=b.dataset.t;rc();}});
+rc();
+const pass=cases.filter(c=>c[5]==='Pass').length;
+const open=bugs.filter(b=>['Open','Assigned','Reopened','Fixed'].includes(b[3])).length;
+$('kpis').innerHTML=[[bugs.length,'defects logged'],[open,'still in progress'],[Math.round(pass/cases.length*100)+'%','sample cases passing']].map(k=>`<div class="fact"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+const sev=['Critical','High','Medium','Low'].map(s=>[s,bugs.filter(b=>b[2]===s&&!['Closed','Rejected','Deferred'].includes(b[3])).length]);const sm=Math.max(...sev.map(s=>s[1]));
+$('sev').innerHTML=sev.map(([s,n])=>`<div class="hbar" style="--c:${sc[s]}"><span>${s}</span><i style="width:${n/sm*100}%"></i><span class="num">${n}</span></div>`).join('');
+$('rc').innerHTML=[['Missing validation',5],['Business-rule logic',4],['Browser-specific CSS',3],['Requirement gap',2]].map(([s,n])=>`<div class="hbar" style="--c:var(--blue)"><span>${s}</span><i style="width:${n/5*100}%"></i><span class="num">${n}</span></div>`).join('');
+const rtm=[['REQ-01 Login',1,1,0,1,1],['REQ-04 Profile',1,1,0,1,0],['REQ-07 Cart',1,1,1,1,1],['REQ-08 Coupons',1,0,1,1,0],['REQ-09 Inventory sync',1,0,1,1,0],['REQ-10 Payment',1,1,1,1,1],['REQ-12 Style guide',0,1,0,0,1],['REQ-15 Cross-browser',0,1,0,0,1]];
+$('rtm').innerHTML=rtm.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(v=>`<td>${v?'<span class="ok" aria-label="covered">✓</span>':'<span class="note">–</span>'}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body></html>

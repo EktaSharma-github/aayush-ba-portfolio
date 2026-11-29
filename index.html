@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aayush Bhasker BA Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5a6270,#9aa3b2);--rule:light-dark(#e3e6eb,#262b34);--panel:light-dark(#f5f7fa,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:16px}
+.fact b{display:block;font-size:30px;font-weight:800;line-height:1}
+.fact span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:230px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig a{cursor:pointer}
+.note{font-size:13px;color:var(--mute)}
+.sec{border-top:1px solid var(--rule)}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.dot{flex:none;width:40px;height:40px;border-radius:50%;border:7px solid var(--c);background:var(--bg);margin-top:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lane{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.lane>div:first-child{font-weight:600;font-size:14px;padding:12px 8px 12px 0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;align-items:center}
+.step{font-size:14px;padding:6px 10px;border-radius:6px;border:1.5px solid var(--rule);background:var(--bg)}
+.step.pain{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.step.new{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--bg))}
+.gherkin{font-size:14px;line-height:1.6;margin:10px 0 0;padding:12px;background:var(--bg);border-radius:6px;border:1px solid var(--rule)}
+.gherkin b{color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+.bar{height:10px;border-radius:5px;background:var(--amber)}
+.rice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.rice label{font-size:14px;font-weight:600;display:block}
+select{font:inherit;font-size:16px;padding:8px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+button{font:inherit;font-size:14px;font-weight:600;border-radius:6px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pass{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
+button.fail{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--rule);margin:8px 0}
+.dumb{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.track{position:relative;height:20px}
+.track i{position:absolute;top:9px;height:3px;background:var(--green)}
+.track b{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+a{color:var(--blue)}
+.plink{text-decoration:none;color:var(--ink);border-top:6px solid var(--c);display:block}
+.plink:hover{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c)}
+.plink b{color:var(--c)}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{font-size:14px;padding:5px 10px;border:1px solid var(--rule);border-radius:99px}
+@media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.rice{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.lane{grid-template-columns:minmax(0,1fr)}.lane>div:first-child{padding-bottom:0}.dumb{grid-template-columns:100px minmax(0,1fr) 54px}.fig{min-height:520px}}
+@media(prefers-reduced-motion:no-preference){.tok{animation:ride 9s linear infinite}}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+</style>
+</head><body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Aayush Bhasker, Business Analyst</h1>
+      <p class="lede">One end-to-end case study that walks every station of my BA work: discovery, process mapping, user stories, backlog prioritisation, testing and UAT. Pune, India.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>5 yrs</b><span>at TRON Softech, since July 2019</span></div>
+      <div class="fact"><b>3</b><span>client projects: e‑commerce, grocery app, QA</span></div>
+      <div class="fact"><b>2 yrs</b><span>manual &amp; API testing before BA</span></div>
+    </div>
+  </div>
+  <div class="fig" id="metro"></div>
+  <p class="note">Case study: <b>FreshBasket</b>, a fictional grocery-delivery app. All figures are sample data built for this portfolio, modelled on the kind of work I did for e‑commerce and grocery clients.</p>
+</div></header>
+
+<section class="band sec" id="discover" style="--c:var(--red)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Discover: checkout is where the money leaks</h2><p class="lede">Problem statement, stakeholders and evidence gathered from Hotjar recordings, 12 user interviews and order data.</p></div></div>
+  <div class="grid2">
+    <div>
+      <h3>Problem statement</h3>
+      <p>Of 10,000 weekly app sessions that add an item to cart, only 2,100 place an order. Recordings show users abandoning at the delivery-slot screen and at payment failure, with no way to retry a failed UPI payment without rebuilding the cart.</p>
+      <h3>Business goal</h3>
+      <p>Lift cart-to-order conversion from 21% to 30% within two quarters without discounting.</p>
+      <h3>Stakeholder map</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Stakeholder</th><th>Interest</th><th>Influence</th><th>How I engage</th></tr></thead><tbody id="stake"></tbody></table></div>
+    </div>
+    <div>
+      <h3>Checkout funnel, baseline vs target</h3>
+      <p class="note">Users remaining per 100 who add to cart. <span style="color:var(--red)">●</span> baseline &nbsp;<span style="color:var(--green)">●</span> target</p>
+      <div id="funnel"></div>
+      <div class="card" style="margin-top:18px">
+        <h3>What users told us</h3>
+        <p>“Every slot I want is gone by the time I reach that screen.”</p>
+        <p style="margin:0">“Payment failed and my whole cart vanished. I just closed the app.”</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="analyse" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Analyse: four hand-offs cause both drop-offs</h2><p class="lede">As-Is and To-Be swimlanes. Red steps are pain points; green steps are the proposed changes.</p></div></div>
+  <div class="grid2">
+    <div><h3>As-Is</h3><div id="asis"></div></div>
+    <div><h3>To-Be</h3><div id="tobe"></div></div>
+  </div>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><h3>Gap 1: slot visibility</h3><p style="margin:0">Slots are shown last, after the user has committed effort. Move slot choice to the cart and hold it for 10 minutes.</p></div>
+    <div class="card"><h3>Gap 2: payment recovery</h3><p style="margin:0">A failed UPI call clears the session. Persist the cart and offer retry or switch method in one tap.</p></div>
+    <div class="card"><h3>Non-functional</h3><p style="margin:0">Slot API p95 under 400 ms, cart persisted 24 h, retry flow PCI-DSS compliant, works on 3G.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="define" style="--c:var(--amber)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Define: user stories with testable acceptance criteria</h2><p class="lede">Written in INVEST form, with personas and Gherkin criteria the QA team can run directly.</p></div></div>
+  <div class="grid3" id="stories"></div>
+</div></section>
+
+<section class="band sec" id="prioritise" style="--c:var(--amber)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Prioritise: score the backlog with RICE</h2><p class="lede">Pick an item and adjust its scores. The backlog re-ranks live, the way I run grooming sessions with the product owner.</p></div></div>
+  <div class="card">
+    <div class="rice">
+      <div><label for="pick">Backlog item</label><select id="pick"></select></div>
+      <div><label for="r">Reach (users/qtr, k): <span id="rv"></span></label><input type="range" id="r" min="1" max="40"></div>
+      <div><label for="i">Impact (0.25–3): <span id="iv"></span></label><input type="range" id="i" min="1" max="12"></div>
+      <div><label for="e">Effort (person-weeks): <span id="ev"></span></label><input type="range" id="e" min="1" max="12"></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Item</th><th>MoSCoW</th><th class="num">Reach</th><th class="num">Impact</th><th class="num">Conf.</th><th class="num">Effort</th><th class="num">RICE</th><th style="width:22%"></th></tr></thead><tbody id="backlog"></tbody></table></div>
+    <div style="margin-top:12px"><button id="reset">Reset scores</button></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="deliver" style="--c:var(--green)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Deliver &amp; validate: UAT sign-off tracker</h2><p class="lede">Test cases traced to stories, covering functional, API, regression and UAT. Mark each result to see sign-off readiness.</p></div></div>
+  <div class="grid2">
+    <div>
+      <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Scenario</th><th>Type</th><th>Story</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3 id="uathead"></h3>
+        <div class="meter" id="meter"></div>
+        <p class="note" id="uatnote"></p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Sprint cadence I ran</h3>
+        <p style="margin:0">Two-week sprints. Planning, daily stand-up, grooming mid-sprint, review with the client, retrospective. Defects logged in JIRA with steps, severity and root cause; status reported weekly in Confluence.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="projects"><div class="wrap">
+  <h2>Project deep-dives</h2>
+  <p class="lede">One page per project on my resume, each built around the artefacts I produced there.</p>
+  <div class="grid3" style="margin-top:18px">
+    <a class="card plink" href="ecommerce.html" style="--c:var(--blue)"><span class="tag">Business Analyst</span><h3 style="margin-top:10px">E‑commerce web portal</h3><p>Annotated wireframe linked to a requirements register, SOW milestones, scope and change-request log.</p><b>Open project →</b></a>
+    <a class="card plink" href="grocery.html" style="--c:var(--green)"><span class="tag">Business Analyst</span><h3 style="margin-top:10px">Grocery delivery mobile app</h3><p>Sprint burndowns, ceremony calendar, customer-feedback themes, gap analysis and Postman API tests.</p><b>Open project →</b></a>
+    <a class="card plink" href="qa.html" style="--c:var(--red)"><span class="tag">Manual Test Engineer</span><h3 style="margin-top:10px">Web app QA test pack</h3><p>Interactive defect lifecycle, test plan, filterable test cases, a model bug report and traceability matrix.</p><b>Open project →</b></a>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <div class="grid2">
+    <div>
+      <h2>Where this comes from</h2>
+      <p><a href="ecommerce.html"><b>E‑commerce web portal</b></a>: single point of contact for the client, drafted the SOW, ran backlog prioritisation, mapped As-Is processes with swimlanes, UML and wireframes.</p>
+      <p><a href="grocery.html"><b>Online fruits &amp; vegetables app</b></a>: ran all scrum ceremonies, performed functional, API, regression and UAT testing, used Hotjar and interviews for gap analysis.</p>
+      <p><a href="qa.html"><b>Smart Cookie</b></a>: manual test engineer doing exploratory, regression, GUI and compatibility testing and JIRA defect reporting.</p>
+    </div>
+    <div>
+      <h2>Toolkit</h2>
+      <div class="skills" id="tools"></div>
+      <h3 style="margin-top:20px">Methods</h3>
+      <div class="skills" id="methods"></div>
+      <p class="note" style="margin-top:20px">B.Tech, Aditya Engineering College, Andhra Pradesh.</p>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const stations=[
+ {id:'discover',n:'Discover',a:'Problem & stakeholders',c:'var(--red)'},
+ {id:'analyse',n:'Analyse',a:'As-Is / To-Be',c:'var(--blue)'},
+ {id:'define',n:'Define',a:'User stories',c:'var(--amber)'},
+ {id:'prioritise',n:'Prioritise',a:'RICE backlog',c:'var(--amber)'},
+ {id:'deliver',n:'Deliver',a:'Test cases',c:'var(--green)'},
+ {id:'deliver',n:'Validate',a:'UAT sign-off',c:'var(--green)'}];
+const m=$('metro');
+const drawMetro=()=>{
+ const W=m.clientWidth,H=m.clientHeight,vert=W<600;let s='';
+ const pts=stations.map((st,k)=>{const t=k/(stations.length-1);
+  if(vert)return[40,30+t*(H-60)];
+  const x=40+t*(W-80);const y=k%2?H*.62:H*.38;return[x,y];});
+ for(let k=0;k<pts.length-1;k++){const[a,b]=pts[k],[c,d]=pts[k+1];
+  let path;if(vert)path=`M${a} ${b}L${c} ${d}`;else{const mid=(a+c)/2,dy=d-b;path=`M${a} ${b}L${mid-Math.abs(dy)/2} ${b}L${mid+Math.abs(dy)/2} ${d}L${c} ${d}`;}
+  s+=`<path d="${path}" fill="none" stroke="${stations[k].c}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;}
+ pts.forEach(([x,y],k)=>{const st=stations[k];const below=vert?false:k%2===1;
+  const tx=vert?x+30:x,ty=vert?y-2:(below?y+40:y-46),anc=vert?'start':(k===0?'start':k===pts.length-1?'end':'middle');
+  const ax=vert?tx:(k===0?x-10:k===pts.length-1?x+10:x);
+  s+=`<a href="#${st.id}"><circle cx="${x}" cy="${y}" r="15" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
+   <text x="${ax}" y="${ty}" text-anchor="${anc}" font-weight="800" font-size="18" fill="var(--ink)">${st.n}</text>
+   <text x="${ax}" y="${ty+20}" text-anchor="${anc}" font-size="14" fill="var(--mute)">${st.a}</text></a>`;});
+ m.innerHTML=`<svg role="img" aria-label="BA lifecycle line with six stations">${s}</svg>`;};
+const roM=new ResizeObserver(drawMetro);roM.observe(m);
+
+const stake=[['Product owner','Conversion, revenue','High','Weekly review, backlog sign-off'],['Ops / dark store','Slot capacity accuracy','High','Process workshops'],['Payments team','Failure rate, compliance','Medium','API walkthroughs, NFRs'],['Customers','Fast, reliable checkout','Low','Interviews, Hotjar, UAT'],['Customer support','Fewer “payment lost” tickets','Low','Ticket trend reviews']];
+$('stake').innerHTML=stake.map(r=>`<tr>${['Stakeholder','Interest','Influence','How I engage'].map((l,k)=>`<td data-l="${l}">${k===0?'<b>'+esc(r[k])+'</b>':esc(r[k])}</td>`).join('')}</tr>`).join('');
+
+const fun=[['Add to cart',100,100],['View cart',78,85],['Pick slot',49,70],['Payment',30,40],['Order placed',21,30]];
+$('funnel').innerHTML=fun.map(([l,a,b])=>`<div class="dumb"><span>${l}</span><div class="track"><i style="left:${a}%;width:${b-a}%"></i><b style="left:${a}%;background:var(--red)"></b><b style="left:${b}%;background:var(--green)"></b></div><span class="num"><b>${b>a?'+'+(b-a):'—'}</b></span></div>`).join('');
+
+const lanes=(rows)=>rows.map(([who,steps])=>`<div class="lane"><div>${who}</div><div class="steps">${steps.map(([t,k])=>`<span class="step ${k||''}">${t}</span>`).join('<span aria-hidden="true">→</span>')}</div></div>`).join('');
+$('asis').innerHTML=lanes([['Customer',[['Fill cart'],['Address'],['Pick slot','pain'],['Pay']]],['App',[['Fetch slots late','pain'],['Call gateway']]],['Payment',[['UPI fails'],['Session cleared','pain']]],['Support',[['Manual refund ticket','pain']]]]);
+$('tobe').innerHTML=lanes([['Customer',[['Pick slot in cart','new'],['Fill cart'],['Pay']]],['App',[['Hold slot 10 min','new'],['Persist cart','new']]],['Payment',[['UPI fails'],['One-tap retry / switch','new']]],['Support',[['Auto-reversal alert','new']]]]);
+
+const stories=[
+ {id:'US-14',p:'Priya, busy parent',s:'As a busy parent, I want to choose my delivery slot while building my cart, so that I don’t lose time on items I can’t get delivered when I need them.',g:['<b>Given</b> I have 1+ items in cart','<b>When</b> I open the cart','<b>Then</b> I see the next 6 available slots','<b>And</b> my chosen slot is held for 10 minutes']},
+ {id:'US-15',p:'Rahul, first-time user',s:'As a customer whose UPI payment failed, I want to retry or switch method without losing my cart, so that I can still complete my order.',g:['<b>Given</b> my UPI payment returns a failure','<b>When</b> I return to checkout','<b>Then</b> my cart and slot are intact','<b>And</b> I can retry or pick card / COD in one tap']},
+ {id:'US-16',p:'Meena, support agent',s:'As a support agent, I want an automatic alert when a debited payment fails, so that I can confirm the auto-reversal before the customer calls.',g:['<b>Given</b> a payment is debited but order not created','<b>When</b> 5 minutes pass','<b>Then</b> a ticket is raised with transaction ID','<b>And</b> reversal status is shown on it']}];
+$('stories').innerHTML=stories.map(st=>`<div class="card"><span class="tag" style="--c:var(--amber)">${st.id}</span> <span class="note">${st.p}</span><p style="margin:10px 0 0">${st.s}</p><div class="gherkin">${st.g.join('<br>')}</div></div>`).join('');
+
+const impacts=[.25,.5,.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3];
+const base=[
+ {t:'Slot picker in cart (US-14)',m:'Must',r:32,i:8,c:.8,e:5},
+ {t:'Payment retry, cart persisted (US-15)',m:'Must',r:18,i:12,c:.9,e:4},
+ {t:'Failed-debit support alert (US-16)',m:'Should',r:6,i:4,c:1,e:2},
+ {t:'Saved addresses autofill',m:'Should',r:24,i:2,c:.8,e:3},
+ {t:'Substitute-item suggestions',m:'Could',r:14,i:4,c:.5,e:8},
+ {t:'Dark-mode checkout',m:'Won’t (now)',r:10,i:1,c:.5,e:3}];
+let items=base.map(o=>({...o}));
+const mc={'Must':'var(--red)','Should':'var(--blue)','Could':'var(--amber)','Won’t (now)':'var(--mute)'};
+const score=o=>o.r*impacts[o.i-1]*o.c/o.e;
+const renderBacklog=()=>{
+ const sorted=[...items].map((o,k)=>({...o,k,sc:score(o)})).sort((a,b)=>b.sc-a.sc);const max=sorted[0].sc;const cur=+$('pick').value;
+ $('backlog').innerHTML=sorted.map((o,n)=>`<tr style="${o.k===cur?'background:color-mix(in srgb,var(--amber) 12%,transparent)':''}"><td class="num">${n+1}</td><td>${esc(o.t)}</td><td><span class="tag" style="--c:${mc[o.m]}">${o.m}</span></td><td class="num">${o.r}k</td><td class="num">${impacts[o.i-1]}</td><td class="num">${Math.round(o.c*100)}%</td><td class="num">${o.e}</td><td class="num"><b>${o.sc.toFixed(1)}</b></td><td><div class="bar" style="width:${o.sc/max*100}%"></div></td></tr>`).join('');};
+const sync=()=>{const o=items[+$('pick').value];$('r').value=o.r;$('i').value=o.i;$('e').value=o.e;$('rv').textContent=o.r+'k';$('iv').textContent=impacts[o.i-1];$('ev').textContent=o.e;renderBacklog();};
+$('pick').innerHTML=items.map((o,k)=>`<option value="${k}">${esc(o.t)}</option>`).join('');
+['r','i','e'].forEach(k=>$(k).addEventListener('input',ev=>{items[+$('pick').value][k]=+ev.target.value;sync();}));
+$('pick').addEventListener('change',sync);
+$('reset').addEventListener('click',()=>{items=base.map(o=>({...o}));sync();});
+sync();
+
+const tests=[['TC-101','Slots load in cart within 400 ms','API','US-14','pass'],['TC-102','Held slot released after 10 min','Functional','US-14','pass'],['TC-103','Cart intact after UPI failure','Functional','US-15','pass'],['TC-104','Switch to COD after failure','UAT','US-15','fail'],['TC-105','Support ticket auto-raised','Integration','US-16',''],['TC-106','Existing coupon flow unaffected','Regression','—','pass'],['TC-107','Checkout on throttled 3G','Non-functional','—','']];
+const renderTests=()=>{
+ $('tests').innerHTML=tests.map((t,k)=>`<tr><td data-l="ID"><b>${t[0]}</b></td><td data-l="Scenario">${t[1]}</td><td data-l="Type">${t[2]}</td><td data-l="Story">${t[3]}</td><td data-l="Result"><span style="display:flex;gap:6px"><button data-k="${k}" data-v="pass" class="${t[4]==='pass'?'pass':''}" aria-pressed="${t[4]==='pass'}">Pass</button><button data-k="${k}" data-v="fail" class="${t[4]==='fail'?'fail':''}" aria-pressed="${t[4]==='fail'}">Fail</button></span></td></tr>`).join('');
+ const p=tests.filter(t=>t[4]==='pass').length,f=tests.filter(t=>t[4]==='fail').length,n=tests.length,o=n-p-f;
+ $('meter').innerHTML=`<div style="width:${p/n*100}%;background:var(--green)"></div><div style="width:${f/n*100}%;background:var(--red)"></div>`;
+ $('uathead').textContent=f?`Not ready: ${f} failing case${f>1?'s':''} block sign-off`:o?`${o} case${o>1?'s':''} still to run`:'Ready for client sign-off';
+ $('uatnote').textContent=`${p} passed · ${f} failed · ${o} not run, of ${n} test cases`;};
+$('tests').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=tests[+b.dataset.k];t[4]=t[4]===b.dataset.v?'':b.dataset.v;renderTests();});
+renderTests();
+
+$('tools').innerHTML=['JIRA','Confluence','Postman','Excel','MySQL','Lucidchart','Balsamiq','Draw.io','Mindmeister','Hotjar','Selenium WebDriver'].map(t=>`<span>${t}</span>`).join('');
+$('methods').innerHTML=['BRD & FRS','User stories & AC','Use case & UML','Swimlanes','Wireframing','Gap analysis','RICE / MoSCoW','Scrum ceremonies','SDLC / STLC','UAT & regression','Change management','SOW drafting'].map(t=>`<span>${t}</span>`).join('');
+}
+</script>
+
+</body></html>

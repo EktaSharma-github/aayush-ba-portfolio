@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E-commerce Portal Requirements</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.wf{border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-size:14px;overflow:hidden}
+.wf .bar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.box{border:1.5px dashed var(--mute);border-radius:6px;padding:8px;position:relative;color:var(--mute)}
+.wfbody{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prod{border:1.5px solid var(--ink);border-radius:6px;padding:8px}
+.prod .img{height:58px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--rule) 0 6px,transparent 6px 12px);margin-bottom:6px}
+.pin{position:absolute;top:-11px;right:-11px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;border:2px solid var(--bg);padding:0;min-height:0;display:grid;place-items:center;z-index:2}
+.pin[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--bg)}
+.wf .pin{right:-6px;top:-8px}
+tr.on td{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.detail{border-left:6px solid var(--blue);padding-left:16px}
+.ms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:10px}
+.ms div{border-top:6px solid var(--blue);padding:10px 8px 0 0;font-size:14px}
+.ms div:nth-child(odd){border-color:color-mix(in srgb,var(--blue) 55%,var(--bg))}
+.ms b{display:block}
+@media(max-width:600px){.wfbody{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.ms{grid-template-columns:minmax(0,1fr)}.ms div{border-top:0;border-left:6px solid var(--blue);padding:6px 0 6px 10px}}
+</style></head><body>
+<header class="band"><div class="wrap">
+  <a class="crumb" href="index.html">← Portfolio home</a>
+  <div class="top">
+    <div><h1>E-commerce web portal: from SOW to signed-off backlog</h1>
+    <p class="lede">As the client’s single point of contact I gathered requirements, drafted the SOW, mapped them onto wireframes and ran change control. Tap a numbered pin to see the requirement behind each part of the screen.</p></div>
+    <div class="facts">
+      <div class="fact"><b>24</b><span>functional requirements</span></div>
+      <div class="fact"><b>7</b><span>non-functional</span></div>
+      <div class="fact"><b>5</b><span>change requests assessed</span></div>
+    </div>
+  </div>
+  <div class="grid2 split" style="margin-top:28px">
+    <div class="wf" aria-label="Wireframe of product listing page">
+      <div class="bar"><b style="color:var(--ink)">ShopSphere</b><div class="box" style="flex:1;min-width:120px">Search products…<button class="pin" data-id="FR-03">3</button></div><div class="box">Cart (2)<button class="pin" data-id="FR-11">6</button></div><div class="box">Login<button class="pin" data-id="FR-01">1</button></div></div>
+      <div class="wfbody">
+        <div class="box">Filters<br>☐ Brand<br>☐ Price<br>☐ Rating<br>☐ In stock<button class="pin" data-id="FR-04">4</button></div>
+        <div><div class="box" style="margin-bottom:10px">Sort: Popularity ▾ · 248 results<button class="pin" data-id="FR-05">5</button></div>
+          <div class="prods" id="prods"></div></div>
+      </div>
+      <div class="bar" style="border-top:2px solid var(--ink);border-bottom:0"><div class="box" style="flex:1">Page load &lt; 2 s on 4G · WCAG 2.1 AA<button class="pin" data-id="NFR-01">7</button></div></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+  <p class="note" style="margin-top:14px">ShopSphere is a stand-in name. The artefacts are representative samples recreated for this portfolio; client documents stay confidential.</p>
+</div></header>
+
+<section class="band sec" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Statement of work: five milestones, scope agreed up front</h2><p class="lede">The SOW fixed what was in and out of release 1 so later requests went through change control instead of scope creep.</p></div></div>
+  <div class="ms" id="ms"></div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>In scope (release 1)</h3><ul class="tight"><li>Customer registration, OTP login, profiles</li><li>Catalogue search, filter, sort, product detail</li><li>Cart, coupon, checkout with UPI, card and COD</li><li>Order tracking and email/SMS notifications</li><li>Admin: catalogue, inventory and order management</li></ul></div>
+    <div class="card"><h3>Out of scope</h3><ul class="tight"><li>Native mobile apps (responsive web only)</li><li>Multi-vendor marketplace and seller onboarding</li><li>Loyalty points and wallet</li><li>International shipping and multi-currency</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band sec" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Requirements register: every line traceable to a screen and a test</h2><p class="lede">Filter by module. Rows highlight when you tap the matching pin on the wireframe.</p></div></div>
+  <div class="chips" id="mods" style="margin-bottom:14px"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Requirement</th><th>Module</th><th>Type</th><th>MoSCoW</th><th>Test</th></tr></thead><tbody id="reqs"></tbody></table></div>
+</div></section>
+
+<section class="band sec" style="--c:var(--red)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Change control: 3 of 5 requests approved after impact analysis</h2><p class="lede">Each request was sized for effort, schedule and risk before it reached the client’s steering call.</p></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>CR</th><th>Request</th><th class="num">Effort (days)</th><th>Schedule impact</th><th>Decision</th></tr></thead><tbody id="crs"></tbody></table></div>
+</div></section>
+
+<footer class="band sec"><div class="wrap">Methods shown: requirement elicitation, SOW drafting, wireframing (Balsamiq style), requirements traceability, MoSCoW, change management. <a href="index.html">Back to portfolio</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reqs=[
+['FR-01','User can register and log in with mobile OTP; session lasts 30 days','Account','Functional','Must','TC-E01'],
+['FR-02','User can reset password via email link valid for 15 minutes','Account','Functional','Must','TC-E02'],
+['FR-03','Search returns results as the user types, tolerating one typo','Catalogue','Functional','Must','TC-E05'],
+['FR-04','Filter by brand, price band, rating and stock; filters combine with AND','Catalogue','Functional','Must','TC-E06'],
+['FR-05','Sort by popularity, price (both ways) and newest','Catalogue','Functional','Should','TC-E07'],
+['FR-06','Product card shows image, name, price, discount and rating','Catalogue','Functional','Must','TC-E08'],
+['FR-09','Apply one coupon per order; show reason when invalid','Checkout','Functional','Should','TC-E12'],
+['FR-11','Cart persists across devices for logged-in users','Checkout','Functional','Must','TC-E14'],
+['FR-12','Pay by UPI, card or COD; COD limited to orders under ₹5,000','Checkout','Functional','Must','TC-E15'],
+['FR-18','Admin can bulk-upload products via CSV with row-level error report','Admin','Functional','Should','TC-E22'],
+['NFR-01','Listing page loads in under 2 s on 4G; meets WCAG 2.1 AA','Platform','Non-functional','Must','TC-P01'],
+['NFR-03','Supports 2,000 concurrent users during sale events','Platform','Non-functional','Must','TC-P03'],
+['NFR-05','Card data never stored; gateway is PCI-DSS compliant','Platform','Non-functional','Must','TC-S02']];
+const mc={Must:'var(--red)',Should:'var(--blue)',Could:'var(--amber)'};
+let mod='All',sel='FR-03';
+const mods=['All',...new Set(reqs.map(r=>r[2]))];
+const renderMods=()=>{$('mods').innerHTML=mods.map(m=>`<button aria-pressed="${m===mod}" data-m="${m}">${m}</button>`).join('');};
+const renderReqs=()=>{$('reqs').innerHTML=reqs.filter(r=>mod==='All'||r[2]===mod).map(r=>`<tr class="${r[0]===sel?'on':''}"><td data-l="ID"><b>${r[0]}</b></td><td data-l="Requirement">${r[1]}</td><td data-l="Module">${r[2]}</td><td data-l="Type">${r[3]}</td><td data-l="MoSCoW"><span class="tag" style="--c:${mc[r[4]]}">${r[4]}</span></td><td data-l="Test">${r[5]}</td></tr>`).join('');};
+const story={'FR-01':'As a new shopper, I want to sign up with just my phone number so that I can start buying in under a minute.','FR-03':'As a shopper who knows what I want, I want instant search that forgives typos so that I reach the product without browsing.','FR-04':'As a price-conscious shopper, I want to combine filters so that I only see products I can afford and that are in stock.','FR-05':'As a shopper, I want to sort results so that the best deals or newest items come first.','FR-11':'As a shopper who browses on mobile and buys on desktop, I want my cart to follow me so that I don’t rebuild it.','NFR-01':'Measured with Lighthouse on a throttled 4G profile; accessibility verified with axe and a keyboard-only pass.'};
+const renderDetail=()=>{const r=reqs.find(x=>x[0]===sel);$('detail').innerHTML=`<span class="tag" style="--c:${mc[r[4]]}">${r[4]}</span> <span class="note">${r[2]} · ${r[3]} · ${r[5]}</span><h2 style="margin-top:10px">${r[0]}</h2><p style="font-size:18px">${r[1]}</p><h3>User story / rationale</h3><p>${story[r[0]]||''}</p><h3>Acceptance criteria</h3><p class="note" style="font-size:15px;color:var(--ink)">${ac[r[0]]||''}</p>`;
+ document.querySelectorAll('.pin').forEach(p=>p.setAttribute('aria-pressed',p.dataset.id===sel));};
+const ac={'FR-01':'Given a valid 10-digit number, when I request an OTP, then it arrives within 30 s; 3 wrong attempts lock for 10 min.','FR-03':'Given I type “sneakrs”, when 3+ characters are entered, then results for “sneakers” appear within 300 ms.','FR-04':'Given I select Brand A and ₹1–2k, then only Brand A items within ₹1,000–2,000 show, and the result count updates.','FR-05':'Given I choose Price: low to high, then items are ordered by final price after discount.','FR-11':'Given I add items on mobile, when I log in on desktop, then the same items and quantities are in my cart.','NFR-01':'Largest Contentful Paint ≤ 2.0 s at p75; zero critical axe violations.'};
+document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>{sel=p.dataset.id;mod='All';renderMods();renderReqs();renderDetail();}));
+$('mods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mod=b.dataset.m;renderMods();renderReqs();});
+$('prods').innerHTML=['Running shoe','Backpack','Smart watch'].map((n,k)=>`<div class="prod"><div class="img"></div><b style="color:var(--ink)">${n}</b><br>₹${[2499,1299,4999][k]} <s>₹${[3499,1799,6499][k]}</s><br>★ ${[4.3,4.1,4.5][k]}</div>`).join('');
+$('ms').innerHTML=[['M1','Discovery & SOW sign-off','Week 2'],['M2','BRD, wireframes approved','Week 5'],['M3','Catalogue & account build','Week 10'],['M4','Checkout & admin build','Week 15'],['M5','UAT and go-live','Week 18']].map(m=>`<div><b>${m[0]} · ${m[2]}</b>${m[1]}</div>`).join('');
+$('crs').innerHTML=[['CR-01','Add wishlist',4,'None, absorbed in sprint 6','Approved'],['CR-02','Guest checkout without login',6,'+3 days to M4','Approved'],['CR-03','Multi-vendor seller portal',45,'New phase required','Deferred to R2'],['CR-04','WhatsApp order notifications',5,'+2 days, vendor API cost','Approved'],['CR-05','Custom loyalty points engine',30,'Breaks M5 date','Rejected']].map(c=>`<tr><td data-l="CR"><b>${c[0]}</b></td><td data-l="Request">${c[1]}</td><td data-l="Effort (days)" class="num">${c[2]}</td><td data-l="Schedule impact">${c[3]}</td><td data-l="Decision"><span class="tag" style="--c:${c[4]==='Approved'?'var(--green)':c[4]==='Rejected'?'var(--red)':'var(--amber)'}">${c[4]}</span></td></tr>`).join('');
+renderMods();renderReqs();renderDetail();
+}
+</script>
+</body></html>
