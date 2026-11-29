@@ -2,7 +2,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const page = (location.pathname.split('/').pop() || 'index.html').replace(/[?#].*$/, '') || 'index.html';
-  const LINKS = [['index.html#energy', 'Power & energy'], ['energy.html', 'EPM'], ['automation.html', 'Automation'], ['samast.html', 'SAMAST'], ['renewables.html', 'Renewables'], ['index.html#discover', 'Case study'], ['index.html#projects', 'Earlier work']];
+  const LINKS = [['index.html#energy', 'Power & energy'], ['energy.html', 'EPM'], ['automation.html', 'Automation'], ['samast.html', 'SAMAST'], ['renewables.html', 'Renewables'], ['index.html#discover', 'Case study'], ['index.html#projects', 'Earlier work'], ['index.html#contact', 'Contact']];
 
   // 1. Sticky glass nav
   const nav = document.createElement('nav');
@@ -12,6 +12,20 @@
   const bar = nav.querySelector('.progress');
   const onScroll = () => { const h = document.documentElement; bar.style.setProperty('--p', Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight))); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 1b. Contact strip on project pages (home page has the full section)
+  const foot = document.querySelector('footer.band');
+  if (foot && !document.getElementById('contact')) {
+    const c = document.createElement('section'); c.className = 'band sec contact'; c.id = 'contact';
+    c.innerHTML = `<div class="wrap cstrip"><div><b>Like what you see? Let’s talk.</b><p class="note" style="margin:4px 0 0">Aayush Bhasker · Business Analyst · Delhi, India</p></div><div class="chips"><a class="btn primary" href="mailto:aayush.bhasker11@gmail.com?subject=Business%20Analyst%20opportunity">✉ aayush.bhasker11@gmail.com</a><a class="btn ghost" style="color:var(--ink);border-color:var(--rule)" href="tel:+918310681682">☎ +91 83106 81682</a></div></div>`;
+    foot.before(c);
+  }
+  // Copy buttons
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Select & copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+  });
 
   // 2. Hero 50 Hz waveform: three sine traces drifting at different speeds
   const hero = document.querySelector('header.band');

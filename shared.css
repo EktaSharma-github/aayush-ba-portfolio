@@ -124,6 +124,27 @@ header.band .fig{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(2
 ul.tight{margin:0;padding-left:18px}ul.tight li{margin-bottom:6px}
 ul.tight li::marker{color:var(--blue)}
 
+/* ---------- contact ---------- */
+.contact{background:radial-gradient(700px 360px at 100% 0%,color-mix(in srgb,var(--blue) 12%,transparent),transparent 70%),var(--bg2)!important}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow.on-light{color:var(--ink);background:var(--card);border-color:var(--rule)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ccard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);transition:transform .3s var(--ease),border-color .3s}
+.ccard.wide{grid-column:1/-1}
+.ccard a[href^=tel]{white-space:nowrap}
+.ccard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,var(--rule))}
+.ccard>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.ccard .lbl{font-size:12.5px;color:var(--mute);font-weight:600}
+.ccard a,.ccard>div>span:last-child{font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:break-word;font-size:clamp(15px,1.4vw,17px)}
+.ccard a:hover{color:var(--blue)}
+.ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.copy{min-height:32px;padding:4px 12px;font-size:13px}
+.cstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.cstrip b{font-family:var(--display);font-size:clamp(20px,2.2vw,26px);color:var(--ink);letter-spacing:-.02em}
+.cstrip .chips a{text-decoration:none}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.copy{display:none}.ccard a{white-space:nowrap}}
+
 /* ---------- footer ---------- */
 footer.band{background:#070b16;color:#a3afcc;color-scheme:dark;--ink:#eef2ff;--mute:#a3afcc;--rule:rgba(255,255,255,.1);font-size:14px;padding-block:40px}
 footer.band a{color:#8fb0ff}
