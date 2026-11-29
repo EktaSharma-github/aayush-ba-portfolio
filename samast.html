@@ -25,8 +25,9 @@
 .dsm label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 .dsm input,.dsm select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .vl{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:14px 0 6px;position:relative}
-.vl div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#111}
-.vl .mk{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--ink);border-radius:2px}
+.vl div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink)}
+.total b{display:block;font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1.1}
+.total span{color:var(--mute)}
 .prio{counter-reset:p;list-style:none;padding:0;margin:0}
 .prio li{counter-increment:p;display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .prio li::before{content:counter(p);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--c) 22%,var(--bg));flex:none}
@@ -62,19 +63,24 @@
 </div></section>
 
 <section class="band sec" style="--c:var(--red)"><div class="wrap">
-  <div class="head"><div class="dot"></div><div><h2>DSM accounting: classify a deviation</h2><p class="lede">Deviation settlement charges entities for drawing or injecting off schedule. This checker applies the volume-limit logic I turned into test scenarios: enter a block and see which band it falls in and how the grid frequency changes the outcome.</p></div></div>
+  <div class="head"><div class="dot"></div><div><h2 id="dsmhead">DSM accounting: settle one block</h2><p class="lede">Deviation settlement prices every 15-minute block by entity type, size of deviation and grid frequency. This calculator runs a rule engine built from the CERC DSM Regulations, 2024 and its three amendments: each charge line shows its volume slab, rate and the business rule that produced it.</p></div></div>
   <div class="grid2">
     <div class="card"><div class="dsm">
-      <div><label for="ent">Entity</label><select id="ent"><option value="gen">General seller (coal, gas)</option><option value="buy">Buyer (DISCOM)</option><option value="sol">Solar seller</option><option value="wnd">Wind seller</option></select></div>
-      <div><label for="sch">Schedule (MW)</label><input id="sch" type="number" inputmode="decimal" value="800" min="0"></div>
-      <div><label for="actl">Actual (MW)</label><input id="actl" type="number" inputmode="decimal" value="890" min="0"></div>
-      <div id="avcw"><label for="avc">Available capacity (MW)</label><input id="avc" type="number" inputmode="decimal" value="300" min="1"></div>
-      <div><label for="frq">Frequency (Hz)</label><input id="frq" type="number" step="0.01" value="50.08" min="49" max="51"></div>
-      <div><label for="per">RE limits for</label><select id="per"><option value="new">From 1 Apr 2026</option><option value="old">Until 31 Mar 2026</option></select></div>
-    </div></div>
-    <div><h3 id="dsmhead"></h3><div class="vl" id="vl"></div><p class="note" id="vlnote"></p><div id="dsmout"></div></div>
+      <div style="grid-column:1/-1"><label for="ent">Entity</label><select id="ent">
+        <option value="gs">General seller (coal, gas, nuclear)</option><option value="buyer|regular" selected>Buyer: regular DISCOM</option><option value="buyer|small">Buyer: up to 400 MW schedule</option><option value="buyer|rerich">Buyer: RE-rich state</option><option value="buyer|superrich">Buyer: super RE-rich state</option><option value="ws|solar">Solar seller</option><option value="ws|wind">Wind seller</option><option value="ror">Run-of-river hydro</option><option value="msw">Municipal solid waste</option><option value="ess">Storage, discharging</option></select></div>
+      <div><label for="sch">Schedule (MW)</label><input id="sch" type="number" inputmode="decimal" value="1000" min="0"></div>
+      <div><label for="actl">Actual (MW)</label><input id="actl" type="number" inputmode="decimal" value="1150" min="0"></div>
+      <div><label for="frq">Frequency (Hz)</label><input id="frq" type="number" step="0.01" value="49.95" min="49" max="51"></div>
+      <div><label for="rate" id="ratel">Rate (₹/kWh)</label><input id="rate" type="number" step="0.01" value="5" min="0"></div>
+      <div><label for="bdate">Block date</label><input id="bdate" type="date" value="2026-11-29"></div>
+      <div class="ws"><label for="avc">Available capacity (MW)</label><input id="avc" type="number" value="100" min="1"></div>
+      <div class="ws"><label for="xw">Weight X on capacity (%)</label><input id="xw" type="number" value="50" min="0" max="100"></div>
+    </div><p class="note" style="margin:12px 0 0" id="testline"></p></div>
+    <div><div class="total"><b id="dsmtotal"></b><span id="dsmsub"></span></div><div class="vl" id="vl"></div>
+      <div class="scroll"><table><thead><tr><th>Slab</th><th class="num">MW</th><th class="num">% of rate</th><th class="num">₹</th><th>Rule</th></tr></thead><tbody id="slabs"></tbody></table></div>
+      <div id="dsmnotes" style="margin-top:10px"></div></div>
   </div>
-  <p class="note" style="margin-top:12px">Simplified from the CERC DSM Regulations, 2024 for illustration; settlement rates and limits must be taken from the notified regulation and its amendments. For wind and solar, deviation % is measured against available capacity.</p>
+  <p class="note" style="margin-top:12px">Engine adapted from <a href="https://github.com/EktaSharma-github/dsm-2024-settlement-engine">dsm-2024-settlement-engine</a>, which documents all 58 rules, 18 open interpretation questions and 23 hand-calculated test cases. For wind and solar from 01-04-2026 the denominator is X × available capacity + (1 − X) × schedule; X is not yet notified, so 50% is a placeholder.</p>
 </div></section>
 
 <section class="band sec" style="--c:var(--green)"><div class="wrap">
@@ -90,6 +96,7 @@
 
 <footer class="band sec"><div class="wrap">Skills shown: UAT management, go-live planning, production support, open access workflows, MIS requirements, stakeholder demos. Sample content; no client data. <a href="index.html">Back to portfolio</a></div></footer>
 
+<script src="dsm-engine.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -113,32 +120,25 @@ const rFlow=()=>{$('lanes').innerHTML=LANES.map(l=>`<div class="lane"><b>${l}</b
 $('next').addEventListener('click',()=>{step=Math.min(STEPS.length,step+1);rFlow();});$('back').addEventListener('click',()=>{step=Math.max(0,step-1);rFlow();});rFlow();
 $('oa').innerHTML=[['Who can apply','DISCOMs, RE and conventional generators, open access consumers, and QCAs scheduling for RE clients'],['Application types','STOA, MTOA, LTOA and Green Energy Open Access'],['Date window','STOA start date restricted to 30–60 days after the application date'],['Payments','Gateway integration for application fees; SLDC charges handled outside the portal'],['Approval display','Status, approved quantum, validity, conditions, payment status and scheduling permissions']].map(r=>`<tr><td data-l="Rule"><b>${r[0]}</b></td><td data-l="Requirement">${r[1]}</td></tr>`).join('');
 $('prio').innerHTML=['Green long term','Normal long term','Green medium term','Normal medium term','Green short term','Normal short term'].map(t=>`<li>${t}</li>`).join('');
-const LIM={gen:{old:[10,null],new:[10,null],mw:[100]},buy:{old:[10,15],new:[10,15],mw:[100,200]},sol:{old:[10,15],new:[5,10]},wnd:{old:[15,20],new:[10,15]}};
-const NAMES={gen:'general seller',buy:'buyer',sol:'solar seller',wnd:'wind seller'};
-const dsm=()=>{const e=$('ent').value,S=+$('sch').value||0,A=+$('actl').value||0,f=+$('frq').value||50,re=e==='sol'||e==='wnd',avc=+$('avc').value||1,per=$('per').value;
- $('avcw').hidden=!re;$('per').parentElement.hidden=!re;
- const dev=A-S,base=re?avc:S,pct=base?Math.abs(dev)/base*100:0,L=LIM[e][per]||LIM[e].new;
- let t1,t2;if(re){t1=L[0]/100*avc;t2=L[1]/100*avc;}else{t1=Math.min(L[0]/100*S,LIM[e].mw[0]);t2=L[1]?Math.min(L[1]/100*S,LIM[e].mw[1]):null;}
- const ad=Math.abs(dev),band=ad<=t1?1:(t2==null||ad<=t2)?2:3;
- const seller=e!=='buy',dir=dev===0?'On schedule':seller?(dev>0?'Over-injection':'Under-injection'):(dev>0?'Over-drawal':'Under-drawal');
- const fz=f>=50.10||f<=49.85?'danger':f>50.05||f<49.90?'caution':'normal',hi=f>50;
- const adds=seller?dev>0:dev<0;
- const helps=dev===0?null:(hi?!adds:adds);
- $('dsmhead').textContent=`${dir} of ${Math.abs(dev).toLocaleString('en-IN')} MW (${pct.toFixed(1)}% of ${re?'available capacity':'schedule'}): ${dev===0?'no deviation':'band VL'+band}`;
- const max=Math.max(ad,t2||t1*1.6,t1*1.3)*1.15,pc=v=>Math.min(100,v/max*100);
- const segs=[[t1,'VL1','color-mix(in srgb,var(--green) 55%,var(--bg))'],[t2==null?max:t2,t2==null?'Beyond VL1':'VL2','color-mix(in srgb,var(--amber) 70%,var(--bg))']];if(t2!=null)segs.push([max,'VL3','color-mix(in srgb,var(--red) 60%,var(--bg))']);
- let prev=0;$('vl').innerHTML=segs.map(s=>{const w=pc(s[0])-pc(prev);prev=s[0];return`<div style="width:${w}%;background:${s[2]}">${w>8?s[1]:''}</div>`;}).join('')+`<span class="mk" style="left:calc(${pc(ad)}% - 2px)"></span>`;
- $('vlnote').textContent=`VL1 up to ${t1.toFixed(0)} MW${t2!=null?`, VL2 up to ${t2.toFixed(0)} MW`:''}. ${re?`Limits for ${NAMES[e]}s: ${L[0]}% and ${L[1]}% of available capacity.`:e==='gen'?'Limit: 10% of schedule or 100 MW, whichever is smaller.':'Limits: 10% or 100 MW, then 15% or 200 MW, whichever is smaller.'}`;
- const rate=e==='buy'?'normal rate (the higher of DAM and RTM price)':re?'contract rate':'reference charge rate';
- const msgs=[];
- if(dev===0)msgs.push('No deviation in this block.');
- else{msgs.push(band===1?`Within VL1: settled at the ${rate}.`:`Beyond VL1: the excess attracts reduced payment or additional charges${band===3?', at the steepest rates for the largest deviations':''}.`);
-  const zone=`Frequency ${f.toFixed(2)} Hz is in the ${fz==='normal'?'normal band (49.90–50.05 Hz)':fz==='caution'?'caution zone':'danger zone'}`;
-  msgs.push(Math.abs(f-50)<.005?`${zone} at nominal 50 Hz, so the deviation neither helps nor hurts the grid.`:`${zone}; this deviation ${helps?'helps':'works against'} the grid, which ${helps?'softens':'tightens'} the outcome${fz!=='normal'&&!helps?', more so outside the normal band':''}.`);
-  if(seller&&dev>0&&band>1&&hi)msgs.push('Over-injection beyond VL1 while the grid already has excess power earns nothing for the excess.');
-  msgs.push(`Energy deviated in this 15-minute block: ${(ad/4).toFixed(1)} MWh.`);}
- $('dsmout').innerHTML=msgs.map(m=>`<p style="margin:0 0 8px">${m}</p>`).join('');};
-['ent','sch','actl','avc','frq','per'].forEach(k=>$(k).addEventListener('input',dsm));dsm();
+const BASIS={RR:'reference charge rate',CR:'contract rate',NR:'normal rate',ECR:'energy charge rate'};
+const inr=x=>'₹'+Math.abs(x).toLocaleString('en-IN',{maximumFractionDigits:0});
+const dsm=()=>{const [type,sub]=$('ent').value.split('|'),ws=type==='ws';
+ document.querySelectorAll('.dsm .ws').forEach(el=>el.hidden=!ws);
+ const inp={type,S:+$('sch').value||0,A:+$('actl').value||0,f:+$('frq').value||50,rate:+$('rate').value||0,date:$('bdate').value||'2026-11-29',buyerCat:sub,wsTech:sub,avc:+$('avc').value||1,X:+$('xw').value,infirm:'none'};
+ let r;try{r=settle(inp);}catch(e){$('dsmtotal').textContent='Check the inputs';return;}
+ $('ratel').textContent=`${BASIS[r.basis][0].toUpperCase()+BASIS[r.basis].slice(1)} (₹/kWh)`;
+ const seller=type!=='buyer',dirTxt=r.dev===0?'On schedule':seller?(r.dev>0?'Over-injection':'Under-injection'):(r.dev>0?'Over-drawal':'Under-drawal');
+ $('dsmtotal').textContent=r.total===0?'₹0 for this block':`${inr(r.total)} ${r.total>0?'receivable':'payable'}`;
+ $('dsmsub').textContent=`${dirTxt} of ${Math.abs(r.dev).toLocaleString('en-IN')} MW${r.devPct!=null?` (${Math.abs(r.devPct).toFixed(1)}% of ${ws?'the WS denominator':'schedule'})`:''} at ${inp.f.toFixed(2)} Hz, priced at the ${BASIS[r.basis]}`;
+ const used=r.slabs.filter(x=>x.mw>0),tot=used.reduce((a,x)=>a+x.mw,0)||1,cols=['var(--green)','var(--amber)','var(--red)'];
+ $('vl').innerHTML=r.slabs.map((x,k)=>x.mw>0?`<div style="width:${x.mw/tot*100}%;background:color-mix(in srgb,${cols[k]} 60%,var(--bg))">${x.mw/tot>.12?esc(x.label.split(' ')[0]):''}</div>`:'').join('');
+ $('slabs').innerHTML=r.slabs.map(x=>`<tr style="${x.mw?'':'color:var(--mute)'}"><td>${esc(x.label)}</td><td class="num">${(+x.mw.toFixed(2)).toLocaleString('en-IN')}</td><td class="num">${+x.pct.toFixed(2)}%</td><td class="num">${x.amt<0?'−':''}${inr(x.amt)}</td><td><b>${x.rule}</b></td></tr>`).join('');
+ $('dsmnotes').innerHTML=r.notes.map(n=>`<p class="note" style="color:var(--ink)">${esc(n)}</p>`).join('')+(Math.abs(inp.f-50)>.05&&r.dev!==0?`<p class="note">Outside the 49.90–50.05 Hz band the frequency-linked tables apply their steepest rates.</p>`:'');};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+['ent','sch','actl','avc','xw','frq','rate','bdate'].forEach(k=>$(k).addEventListener('input',dsm));dsm();
+const TC=[[{type:'gs',S:500,A:520,f:50.00,rate:3},15000],[{type:'gs',S:500,A:520,f:50.04,rate:3},11250],[{type:'gs',S:500,A:440,f:49.95,rate:3},-54112.5],[{type:'gs',S:200,A:240,f:50.12,rate:3},-3000],[{type:'ror',S:1200,A:1000,f:50,rate:4},-202500],[{type:'ws',S:60,A:50,f:50,rate:2.5,wsTech:'solar',regime:'post',avc:100,X:50},-7750],[{type:'ws',S:120,A:150,f:50,rate:3,wsTech:'wind',regime:'pre',avc:200},22500],[{type:'buyer',S:1000,A:1150,f:49.95,rate:5,buyerCat:'regular'},-250000],[{type:'buyer',S:3000,A:2650,f:50.02,rate:4,buyerCat:'rerich'},198000],[{type:'buyer',S:300,A:360,f:50.07,rate:5,buyerCat:'small'},-43750],[{type:'msw',S:20,A:25,f:50,rate:7},7000],[{type:'ws',S:60,A:50,f:50,rate:2.5,wsTech:'solar',avc:120,conn:100,X:50,date:'2026-11-08'},-7750]];
+const pass=TC.filter(([i,e])=>Math.abs(settle(i).total-e)<.005).length;
+$('testline').textContent=`${pass} of ${TC.length} hand-calculated regression cases pass in your browser right now.`;
 const CHECKS=[['UAT sign-off received from SLDC for all modules',1,1],['Critical and high defects closed and retested',1,1],['Master data migrated: entities, meters, contracts',1,1],['Parallel run: 7 days of accounts match the legacy process',1,1],['User accounts and roles set up; training completed',1,0],['Interfaces live: meter data import and exchange schedules',1,0],['Rollback plan agreed and tested',1,0],['Hypercare rota and support contacts shared',0,0]];
 const rChk=()=>{$('checks').innerHTML=CHECKS.map((c,k)=>`<label class="chk"><input type="checkbox" data-k="${k}" ${c[2]?'checked':''}><span>${c[0]}${c[1]?' <span class="tag" style="--c:var(--red)">blocker</span>':''}</span></label>`).join('');
  const done=CHECKS.filter(c=>c[2]).length,blk=CHECKS.filter(c=>c[1]&&!c[2]).length;
