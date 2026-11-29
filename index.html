@@ -28,6 +28,9 @@ p{margin:0 0 12px;max-width:68ch}
 .dot{flex:none;width:40px;height:40px;border-radius:50%;border:7px solid var(--c);background:var(--bg);margin-top:2px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink);white-space:nowrap}
 .scroll{overflow-x:auto}
@@ -60,7 +63,7 @@ button.fail{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,
 a{color:var(--blue)}
 .plink{text-decoration:none;color:var(--ink);border-top:6px solid var(--c);display:block}
 .plink:hover{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c)}
-.plink b{color:var(--c)}
+.plink b{color:var(--ink)}
 .skills{display:flex;flex-wrap:wrap;gap:8px}
 .skills span{font-size:14px;padding:5px 10px;border:1px solid var(--rule);border-radius:99px}
 @media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.rice{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -73,17 +76,28 @@ a{color:var(--blue)}
   <div class="top">
     <div>
       <h1>Aayush Bhasker, Business Analyst</h1>
-      <p class="lede">One end-to-end case study that walks every station of my BA work: discovery, process mapping, user stories, backlog prioritisation, testing and UAT. Pune, India.</p>
+      <p class="lede">Business Analyst in the power &amp; energy domain, using AI and Python to deliver faster. Below: my current work at 50 Hertz on state utility platforms, then an end-to-end case study that walks every station of my BA practice. Pune, India.</p>
     </div>
     <div class="facts">
-      <div class="fact"><b>5 yrs</b><span>at TRON Softech, since July 2019</span></div>
-      <div class="fact"><b>3</b><span>client projects: e‑commerce, grocery app, QA</span></div>
-      <div class="fact"><b>2 yrs</b><span>manual &amp; API testing before BA</span></div>
+      <div class="fact"><b>7+ yrs</b><span>in IT: 5+ as a BA, 2 in QA</span></div>
+      <div class="fact"><b>3</b><span>state DISCOMs on EPM, plus Punjab SLDC</span></div>
+      <div class="fact"><b>2 h → 5 min</b><span>daily check automated with Python + AI</span></div>
     </div>
   </div>
   <div class="fig" id="metro"></div>
   <p class="note">Case study: <b>FreshBasket</b>, a fictional grocery-delivery app. All figures are sample data built for this portfolio, modelled on the kind of work I did for e‑commerce and grocery clients.</p>
 </div></header>
+
+<section class="band sec" id="energy"><div class="wrap">
+  <h2>Power &amp; energy at 50 Hertz Limited</h2>
+  <p class="lede">May 2025 to present. Requirements, prototypes, testing and go-live for platforms that state utilities run every day.</p>
+  <div class="grid4" style="margin-top:18px">
+    <a class="card plink" href="energy.html" style="--c:var(--blue)"><span class="tag">Bihar · Chhattisgarh · Goa</span><h3 style="margin-top:10px">Energy Portfolio Management</h3><p>Interactive merit-order despatch across 96 blocks: buy or sell on the exchange at least cost. Plus the requirements behind it.</p><b>Open project →</b></a>
+    <a class="card plink" href="automation.html" style="--c:var(--green)"><span class="tag">Python + AI</span><h3 style="margin-top:10px">Schedule validation automation</h3><p>A 2-hour daily check cut to 5 minutes, with the working code, a sample run and how I use AI in BA work.</p><b>Open project →</b></a>
+    <a class="card plink" href="samast.html" style="--c:var(--amber)"><span class="tag">Punjab SLDC</span><h3 style="margin-top:10px">SAMAST go-live</h3><p>Settlement module chain, an open access workflow you can step through, and the go-live cutover checklist.</p><b>Open project →</b></a>
+    <a class="card plink" href="renewables.html" style="--c:var(--red)"><span class="tag">Wind &amp; solar</span><h3 style="margin-top:10px">Renewable asset monitoring</h3><p>Plant dashboard with actual vs expected generation, CUF and performance ratio, and the alert rules I specified.</p><b>Open project →</b></a>
+  </div>
+</div></section>
 
 <section class="band sec" id="discover" style="--c:var(--red)"><div class="wrap">
   <div class="head"><div class="dot"></div><div><h2>Discover: checkout is where the money leaks</h2><p class="lede">Problem statement, stakeholders and evidence gathered from Hotjar recordings, 12 user interviews and order data.</p></div></div>
@@ -162,8 +176,8 @@ a{color:var(--blue)}
 </div></section>
 
 <section class="band sec" id="projects"><div class="wrap">
-  <h2>Project deep-dives</h2>
-  <p class="lede">One page per project on my resume, each built around the artefacts I produced there.</p>
+  <h2>Earlier projects at TRON Softech</h2>
+  <p class="lede">July 2019 to April 2025, as Business Analyst and before that Manual Test Engineer. One page per project, built around the artefacts I produced.</p>
   <div class="grid3" style="margin-top:18px">
     <a class="card plink" href="ecommerce.html" style="--c:var(--blue)"><span class="tag">Business Analyst</span><h3 style="margin-top:10px">E‑commerce web portal</h3><p>Annotated wireframe linked to a requirements register, SOW milestones, scope and change-request log.</p><b>Open project →</b></a>
     <a class="card plink" href="grocery.html" style="--c:var(--green)"><span class="tag">Business Analyst</span><h3 style="margin-top:10px">Grocery delivery mobile app</h3><p>Sprint burndowns, ceremony calendar, customer-feedback themes, gap analysis and Postman API tests.</p><b>Open project →</b></a>
@@ -175,6 +189,8 @@ a{color:var(--blue)}
   <div class="grid2">
     <div>
       <h2>Where this comes from</h2>
+      <p><b>50 Hertz Limited</b> (May 2025 to present): <a href="energy.html">EPM</a> for the Bihar, Chhattisgarh and Goa DISCOMs, <a href="samast.html">SAMAST</a> for Punjab SLDC, and <a href="renewables.html">asset monitoring</a> for wind and solar generators. Mentoring a junior BA on requirements practice and AI tools.</p>
+      <p><b>TRON Softech</b> (July 2019 to April 2025):</p>
       <p><a href="ecommerce.html"><b>E‑commerce web portal</b></a>: single point of contact for the client, drafted the SOW, ran backlog prioritisation, mapped As-Is processes with swimlanes, UML and wireframes.</p>
       <p><a href="grocery.html"><b>Online fruits &amp; vegetables app</b></a>: ran all scrum ceremonies, performed functional, API, regression and UAT testing, used Hotjar and interviews for gap analysis.</p>
       <p><a href="qa.html"><b>Smart Cookie</b></a>: manual test engineer doing exploratory, regression, GUI and compatibility testing and JIRA defect reporting.</p>
@@ -266,8 +282,8 @@ const renderTests=()=>{
 $('tests').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=tests[+b.dataset.k];t[4]=t[4]===b.dataset.v?'':b.dataset.v;renderTests();});
 renderTests();
 
-$('tools').innerHTML=['JIRA','Confluence','Postman','Excel','MySQL','Lucidchart','Balsamiq','Draw.io','Mindmeister','Hotjar','Selenium WebDriver'].map(t=>`<span>${t}</span>`).join('');
-$('methods').innerHTML=['BRD & FRS','User stories & AC','Use case & UML','Swimlanes','Wireframing','Gap analysis','RICE / MoSCoW','Scrum ceremonies','SDLC / STLC','UAT & regression','Change management','SOW drafting'].map(t=>`<span>${t}</span>`).join('');
+$('tools').innerHTML=['Python','ChatGPT','Claude','JIRA','Confluence','Postman','MongoDB','MySQL','Excel','Lucidchart','Balsamiq','Draw.io','MindMeister','Hotjar'].map(t=>`<span>${t}</span>`).join('');
+$('methods').innerHTML=['BRD & FRS','Requirement understanding docs','Regulatory analysis (CERC, DSM)','Prototyping','Dashboards','Release notes','User stories & AC','Use case & UML','Swimlanes','Wireframing','Gap analysis','RICE / MoSCoW','Scrum ceremonies','SDLC / STLC','UAT & regression','Change management','SOW drafting'].map(t=>`<span>${t}</span>`).join('');
 }
 </script>
 

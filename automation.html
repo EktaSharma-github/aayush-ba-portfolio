@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schedule Validation Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.tl{margin-top:26px}
+.tlrow{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.tlrow>b{font-size:15px}
+.seg{display:flex;height:54px;border-radius:8px;overflow:hidden}
+.seg div{display:flex;flex-direction:column;justify-content:center;padding:0 8px;font-size:13px;color:#fff;border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap}
+.seg div b{font-size:15px}
+.grid96{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px}
+.cells{display:grid;grid-template-columns:repeat(96,minmax(0,1fr));gap:1px;height:22px}
+.cells button{min-height:0;padding:0;border:0;border-radius:1px;background:color-mix(in srgb,var(--green) 30%,var(--bg))}
+.cells button.bad{background:var(--red)}
+.cells button.miss{background:var(--amber)}
+.cells button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px;font-size:13.5px;overflow-x:auto;margin:0;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:600px){.tlrow{grid-template-columns:minmax(0,1fr)}.grid96{grid-template-columns:minmax(0,1fr)}.cells{height:18px}.seg div span{display:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+  <a class="crumb" href="index.html">← Portfolio home</a>
+  <div class="top">
+    <div><h1>Automating a 2-hour daily check down to 5 minutes</h1>
+    <p class="lede">Every day the Chhattisgarh RLDC net schedule in EPM had to be checked against the source file on the RLDC FTP server, block by block, before anyone could rely on it. I built a Python and AI-assisted tool that fetches both, compares them and writes the report.</p></div>
+    <div class="facts">
+      <div class="fact"><b>96%</b><span>less time on the daily check</span></div>
+      <div class="fact"><b>~480 h</b><span>saved a year over 250 working days</span></div>
+      <div class="fact"><b>672</b><span>values compared per run (7 × 96)</span></div>
+    </div>
+  </div>
+  <div class="tl" id="tl"></div>
+  <p class="note">Total times are from the real project; the step breakdown of the manual process is approximate.</p>
+</div></header>
+
+<section class="band sec" style="--c:var(--red)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2 id="gridhead">One run on sample data: 11 issues across 672 values</h2><p class="lede">Each row is an entity, each cell a 15-minute block. Red is a value mismatch over ±1 MW; amber is a block missing from one side. Tap a cell for detail.</p></div></div>
+  <div class="grid2 split">
+    <div><div class="grid96" id="g96"></div><p class="note" style="margin-top:8px">Blocks 1 → 96 (00:00 → 23:45)</p></div>
+    <div class="card" id="cell" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band sec" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>The code: small, readable, runnable</h2><p class="lede">A portfolio re-creation of the internal tool, with synthetic data. It is in this site’s repository under <code>tools/</code>.</p></div></div>
+  <div class="grid2">
+    <pre><code>def compare(epm, ftp, tolerance):
+    issues = []
+    for key in sorted(set(epm) | set(ftp)):
+        e, f = epm.get(key), ftp.get(key)
+        if e is None or f is None:
+            issues.append({..., "type": "Missing in EPM"
+                           if e is None else "Missing in FTP"})
+        elif abs(e - f) > tolerance:
+            issues.append({..., "diff": round(f - e, 2),
+                           "type": "Value mismatch"})
+    return issues</code></pre>
+    <div>
+      <h3>Run it</h3>
+      <pre><code>cd tools
+python make_sample_data.py
+python validate_schedule.py \
+  --epm sample_data/epm_net_schedule_2026-11-28.csv \
+  --ftp-file sample_data/ftp_net_schedule_2026-11-28.csv \
+  --tolerance 1.0 --out report.html</code></pre>
+      <p style="margin-top:12px">Standard library only. Exit code 1 when issues are found, so it can run from a scheduler and alert. <code>--ftp-host</code> and <code>--ftp-path</code> pull the source file directly, as the original did.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" style="--c:var(--green)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>How I use AI across BA work, with a human check every time</h2><p class="lede">ChatGPT and Claude speed up drafting and analysis; the judgement and sign-off stay with me and the stakeholders.</p></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>How AI helps</th><th>My check before it ships</th></tr></thead><tbody id="ai"></tbody></table></div>
+  <div class="card" style="margin-top:18px"><h3>Spreading the practice</h3><p style="margin:0">I mentored a junior BA (B.Tech, IIT Delhi) on requirements practice and documentation, and on using AI tools to improve the speed and quality of everyday BA work.</p></div>
+</div></section>
+
+<footer class="band sec"><div class="wrap">Skills shown: Python scripting, data validation and reconciliation, automated reporting, AI-assisted development, process improvement. <a href="energy.html">See the EPM project</a> · <a href="index.html">Back to portfolio</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const before=[['Download FTP file',10,'#6b7280'],['Export from EPM',10,'#4b5563'],['Align blocks in Excel',30,'#6b7280'],['Compare 7 × 96 values',55,'#4b5563'],['Write & send report',15,'#6b7280']];
+const after=[['Run script',1,'var(--green)'],['Review report',4,'color-mix(in srgb,var(--green) 70%,#000)']];
+const bar=(steps,total)=>`<div class="seg" style="width:${total/120*100}%;min-width:${total<10?"44px":"0"}">${steps.map(s=>`<div style="flex:${s[1]};background:${s[2]}" title="${s[0]}: ${s[1]} min">${s[1]>=10?`<b>${s[1]} min</b><span>${s[0]}</span>`:''}</div>`).join('')}</div>`;
+$('tl').innerHTML=`<div class="tlrow"><b>Manual<br>120 min</b>${bar(before,120)}</div><div class="tlrow"><b>Automated<br>5 min</b><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${bar(after,5)}<span style="font-size:15px"><b>115 minutes back every day</b> · run script, then review</span></div></div>`;
+const ENT=['DISCOM_NET','CENTRAL_SECTOR','STATE_THERMAL','SOLAR_RE','WIND_RE','IEX_DAM','BILATERAL'];
+const ISS=[["BILATERAL",66,257.32,248.19,-9.13,"Value mismatch"],["BILATERAL",73,276.52,null,null,"Missing in FTP"],["BILATERAL",74,275.23,null,null,"Missing in FTP"],["CENTRAL_SECTOR",8,1755.97,1734.42,-21.55,"Value mismatch"],["DISCOM_NET",61,3902.32,3913.91,11.59,"Value mismatch"],["DISCOM_NET",82,4516.79,4502.4,-14.39,"Value mismatch"],["IEX_DAM",12,286.82,314.16,27.34,"Value mismatch"],["IEX_DAM",30,302.47,321.54,19.07,"Value mismatch"],["SOLAR_RE",59,515.68,547.39,31.71,"Value mismatch"],["STATE_THERMAL",81,1643.84,1667.74,23.9,"Value mismatch"],["STATE_THERMAL",93,1423.83,1383.38,-40.45,"Value mismatch"]];
+const find=(e,b)=>ISS.find(i=>i[0]===e&&i[1]===b);
+const bt=b=>{const m=(b-1)*15;return`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;};
+let sel=['STATE_THERMAL',93];
+const f=v=>v==null?'—':v.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const render=()=>{
+ $('g96').innerHTML=ENT.map(e=>{const n=ISS.filter(i=>i[0]===e).length;return`<span><b>${e}</b> ${n?`<span class="tag" style="--c:var(--red)">${n}</span>`:''}</span><div class="cells">${Array.from({length:96},(_,k)=>{const i=find(e,k+1);return`<button aria-label="${e} block ${k+1}${i?': '+i[5]:': match'}" data-e="${e}" data-b="${k+1}" class="${i?(i[2]==null||i[3]==null?'miss':'bad'):''}" aria-pressed="${sel[0]===e&&sel[1]===k+1}"></button>`;}).join('')}</div>`;}).join('');
+ const i=find(sel[0],sel[1]);
+ $('cell').innerHTML=`<span class="tag" style="--c:${i?(i[5]==='Value mismatch'?'var(--red)':'var(--amber)'):'var(--green)'}">${i?i[5]:'Match within ±1 MW'}</span><h3 style="margin-top:10px">${sel[0]} · block ${sel[1]} (${bt(sel[1])}–${bt(sel[1]+1==97?1:sel[1]+1)})</h3>${i?`<table><tr><td>EPM</td><td class="num">${f(i[2])} MW</td></tr><tr><td>RLDC FTP</td><td class="num">${f(i[3])} MW</td></tr><tr><td><b>FTP − EPM</b></td><td class="num"><b>${f(i[4])}</b></td></tr></table><p class="note" style="margin-top:10px">${i[5]==='Value mismatch'?'Next step: check for a revised RLDC schedule and re-import into EPM.':'Next step: confirm whether RLDC has published this block; re-fetch before escalating.'}</p>`:'<p style="margin:8px 0 0">Both sources agree for this block.</p>'}`;};
+$('g96').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=[b.dataset.e,+b.dataset.b];render();}});
+render();
+$('ai').innerHTML=[['BRDs, user stories, release notes','First drafts from my workshop notes, consistency checks across documents','Every requirement traced back to a stakeholder or regulation; reviewed with the client'],['Regulation analysis','Summarise CERC and state orders, list clauses that change system logic','Clauses read in the original; logic confirmed with domain leads'],['Data cleaning & validation','Write and debug Python for MongoDB and CSV data preparation','Spot-checks against source data; scripts kept in version control'],['Mockups & prototypes','Quick clickable screens to validate requirements early','Walked through with users before anything goes to development'],['Flowcharts for training','Structure MOD, DSM and scheduling processes into clear steps','Checked against regulations and the live system']].map(r=>`<tr><td data-l="Task"><b>${r[0]}</b></td><td data-l="How AI helps">${r[1]}</td><td data-l="My check">${r[2]}</td></tr>`).join('');
+}
+</script>
+</body></html>

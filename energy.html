@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Energy Portfolio Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:16px;align-items:end;margin:24px 0 8px}
+.ctrl label{font-size:14px;font-weight:600;display:block}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.tog{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;min-height:40px}
+.tog input{width:20px;height:20px;accent-color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mo{display:grid;grid-template-columns:minmax(0,11em) 4.2em minmax(0,1fr) minmax(0,15em);gap:10px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.mo .cap{height:16px;border-radius:4px;background:var(--rule);position:relative;overflow:hidden}
+.mo .cap i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.mo .cap s{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,transparent 0 4px,color-mix(in srgb,var(--bg) 60%,transparent) 4px 8px);text-decoration:none}
+.mo.hd{color:var(--mute);font-size:13px;font-weight:600;border-bottom:2px solid var(--ink)}
+.fig{min-height:380px;cursor:crosshair}
+@media(max-width:860px){.ctrl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ctrl{grid-template-columns:minmax(0,1fr)}.mo{grid-template-columns:minmax(0,1fr) 3.6em minmax(0,1fr)}.mo>:last-child{grid-column:1/-1;color:var(--mute)}.fig{min-height:300px}}
+</style></head><body>
+<header class="band"><div class="wrap">
+  <a class="crumb" href="index.html">← Portfolio home</a>
+  <div class="top">
+    <div><h1>Energy Portfolio Management: buying power at least cost, block by block</h1>
+    <p class="lede">At 50 Hertz I define requirements for EPM, a SaaS platform state DISCOMs use to forecast demand, generation and exchange prices and to plan procurement. This simulator shows the core logic I specify: a merit-order despatch for each of the day’s 96 fifteen-minute blocks, buying from or selling to the power exchange when that is cheaper.</p></div>
+    <div class="facts" id="kpis"></div>
+  </div>
+  <div class="ctrl">
+    <div><label for="dem">Demand forecast: <span id="demv"></span></label><input type="range" id="dem" min="85" max="115" value="100"></div>
+    <div><label for="mcp">Exchange price (MCP) level: <span id="mcpv"></span></label><input type="range" id="mcp" min="60" max="140" value="100"></div>
+    <div><label for="blk">Selected block: <span id="blkv"></span></label><input type="range" id="blk" min="1" max="96" value="77"></div>
+    <label class="tog"><input type="checkbox" id="sell" checked> Sell surplus on exchange</label>
+  </div>
+  <div class="fig" id="day" aria-label="Dispatch by source across 96 blocks"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note" style="margin-top:10px">Sample DISCOM with illustrative capacities, variable costs and DAM prices; technical minimums, ramp limits and transmission losses are left out for clarity. The comparison case dispatches own plants first and uses the exchange only to cover shortfall.</p>
+</div></header>
+
+<section class="band sec" style="--c:var(--blue)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2 id="mohead">Merit order for the selected block</h2><p class="lede">Sources are stacked by variable cost. Must-run renewables go first, then the cheapest source until forecast demand is met.</p></div></div>
+  <div class="mo hd"><span>Source</span><span class="num">₹/kWh</span><span>Used of available MW</span><span>Status</span></div>
+  <div id="mo"></div>
+</div></section>
+
+<section class="band sec" style="--c:var(--amber)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Requirements behind the screen</h2><p class="lede">Representative entries in the style of the BRDs and requirement understanding documents I write for EPM implementations.</p></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Requirement</th><th>Area</th><th>Source / rule</th></tr></thead><tbody id="reqs"></tbody></table></div>
+</div></section>
+
+<section class="band sec" style="--c:var(--green)"><div class="wrap">
+  <div class="grid2">
+    <div><h2>Domain terms I work with daily</h2><div class="scroll"><table><tbody id="terms"></tbody></table></div></div>
+    <div><h2>My role on EPM</h2><ul class="tight">
+      <li>Authored the BRDs for the EPM Goa implementation: portfolio, procurement and scheduling requirements.</li>
+      <li>Supported demand, generation and price forecasting for the Bihar and Chhattisgarh utilities.</li>
+      <li>Defined DAM and RTM price forecasting and least-cost procurement requirements using IEX, HPX and PXIL data.</li>
+      <li>Translated DSM rules and CERC regulations into functional requirements and system logic.</li>
+      <li>Designed dashboards for daily power availability by source and energy accounting.</li>
+      <li>Built mockups and prototypes with ChatGPT and Claude so users could validate requirements before development.</li>
+      <li>Created MOD, DSM and scheduling flowcharts now used in client training.</li></ul>
+      <p style="margin-top:14px"><a href="automation.html">See the schedule-validation automation →</a></p></div>
+  </div>
+</div></section>
+
+<footer class="band sec"><div class="wrap">Domain shown: merit-order despatch, least-cost procurement, DAM/RTM, power exchange bids, demand forecasting, DSM, CERC regulations. <a href="index.html">Back to portfolio</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const g=(h,c,w)=>Math.exp(-((h-c)**2)/w);
+const SRC=[
+ {k:'solar',n:'Solar (contracted)',c:'var(--amber)',vc:2.60,must:1,cap:h=>h>=6&&h<=18?900*Math.sin(Math.PI*(h-6)/12):0},
+ {k:'wind',n:'Wind (contracted)',c:'var(--green)',vc:3.10,must:1,cap:h=>300*(.35+.15*Math.cos(2*Math.PI*(h-2)/24))},
+ {k:'hydro',n:'State hydro',c:'#6fa8ff',vc:0.90,cap:()=>250},
+ {k:'cgs',n:'Central coal (CGS)',c:'light-dark(#3b414b,#c9ced6)',vc:2.35,cap:()=>1800},
+ {k:'tb',n:'State thermal B',c:'light-dark(#6b7280,#9aa3b2)',vc:3.05,cap:()=>1400},
+ {k:'tc',n:'State thermal C',c:'light-dark(#a3aab5,#6b7280)',vc:3.85,cap:()=>800},
+ {k:'gas',n:'Gas station',c:'var(--red)',vc:7.20,cap:()=>300},
+ {k:'iex',n:'IEX DAM purchase',c:'var(--blue)',vc:0,cap:()=>1200,ex:1}];
+const SELLCAP=600;
+const hourOf=b=>(b-1)/4;
+const demand=(h,s)=>s*(4300+900*g(h,19.5,5)+500*g(h,10,6)-300*g(h,3.5,6));
+const mcpOf=(h,s)=>Math.min(10,Math.max(2,s*(4.2+5.6*g(h,19.5,3.5)-1.7*g(h,13,8)+.8*g(h,9,4))));
+const solve=(b,ds,ms,sell,naive)=>{
+ const h=hourOf(b),D=demand(h,ds),p=mcpOf(h,ms),use={},cap={};
+ SRC.forEach(s=>{cap[s.k]=s.cap(h);use[s.k]=0;});
+ let need=D;SRC.filter(s=>s.must).forEach(s=>{use[s.k]=cap[s.k];need-=cap[s.k];});
+ const disp=SRC.filter(s=>!s.must).map(s=>({...s,vc:s.ex?p:s.vc}));
+ const order=naive?[...disp.filter(s=>!s.ex).sort((a,b)=>a.vc-b.vc),...disp.filter(s=>s.ex)]:[...disp].sort((a,b)=>a.vc-b.vc);
+ for(const s of order){if(need<=0)break;const q=Math.min(cap[s.k],need);use[s.k]=q;need-=q;}
+ let sold=0;
+ if(!naive&&sell){let room=SELLCAP+Math.max(0,-need);for(const s of disp.filter(s=>!s.ex).sort((a,b)=>a.vc-b.vc)){if(s.vc>=p||room<=0)continue;const x=Math.min(cap[s.k]-use[s.k],room);use[s.k]+=x;sold+=x;room-=x;}sold+=Math.max(0,-need);}
+ else if(need<0)sold=0;
+ let cost=0;SRC.forEach(s=>{cost+=use[s.k]*(s.ex?p:s.vc);});cost-=sold*p;
+ return {h,D,p,use,cap,sold,short:Math.max(0,need),cost:cost*250/1e5};}; // MW×₹/kWh×0.25h×1000 → ₹, /1e5 → ₹ lakh
+let sel=77,day=[],base=[];
+const fmt=(x,d=0)=>x.toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const bt=b=>{const m=(b-1)*15;return`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;};
+const box=$('day');
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight,L=48,R=W<520?14:56,T=16,B=30;
+ const ymax=7000,x=b=>L+(b-.5)*(W-L-R)/96,y=v=>T+(1-v/ymax)*(H-T-B),yp=v=>T+(1-v/11)*(H-T-B),bw=(W-L-R)/96;
+ let s='';for(let v=0;v<=ymax;v+=1000)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/>${v%2000===0?`<text x="${L-6}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="var(--mute)">${v/1000}k</text>`:''}`;
+ if(W>=520)for(let v=0;v<=10;v+=2)s+=`<text x="${W-R+6}" y="${yp(v)+5}" font-size="13" fill="var(--blue)">₹${v}</text>`;
+ for(let hh=0;hh<=24;hh+=(W<520?6:3))s+=`<text x="${L+hh*4*bw}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mute)">${String(hh).padStart(2,'0')}:00</text>`;
+ const stack=SRC.map(()=>[]);day.forEach((r,i)=>{let acc=0;SRC.forEach((sc,k)=>{const lo=acc;acc+=r.use[sc.k];stack[k].push([lo,acc]);});});
+ SRC.forEach((sc,k)=>{const top=stack[k].map((v,i)=>`${i?'L':'M'}${x(i+1)-bw/2} ${y(v[1])}L${x(i+1)+bw/2} ${y(v[1])}`).join(''),bot=stack[k].map((v,i)=>`L${x(i+1)+bw/2} ${y(v[0])}L${x(i+1)-bw/2} ${y(v[0])}`).reverse().join('');s+=`<path d="${top}${bot}Z" fill="${sc.c}"/>`;});
+ s+=`<path d="${day.map((r,i)=>`${i?'L':'M'}${x(i+1)} ${y(r.D)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+ s+=`<path d="${day.map((r,i)=>`${i?'L':'M'}${x(i+1)} ${yp(r.p)}`).join('')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ const r=day[sel-1];s+=`<line x1="${x(sel)}" x2="${x(sel)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x(sel)}" cy="${y(r.D)}" r="5" fill="var(--ink)"/>`;
+ const lx=x(sel)>W*.6?x(sel)-10:x(sel)+10,an=x(sel)>W*.6?'end':'start';
+ s+=`<text x="${lx}" y="${T+14}" text-anchor="${an}" font-size="14" font-weight="700" fill="var(--ink)">Block ${sel} · ${bt(sel)}</text><text x="${lx}" y="${T+32}" text-anchor="${an}" font-size="13" fill="var(--ink)">Demand ${fmt(r.D)} MW · MCP ₹${r.p.toFixed(2)}</text>`;
+ box.innerHTML=`<svg role="img" aria-label="Stacked dispatch by source">${s}</svg>`;};
+const ro=new ResizeObserver(draw);ro.observe(box);
+box.addEventListener('click',e=>{const r=box.getBoundingClientRect(),W=r.width,R=W<520?14:56;const b=Math.round((e.clientX-r.left-48)/(W-48-R)*96+.5);if(b>=1&&b<=96){sel=b;$('blk').value=b;update(false);}});
+const update=(re=true)=>{const ds=$('dem').value/100,ms=$('mcp').value/100,sell=$('sell').checked;sel=+$('blk').value;
+ $('demv').textContent=(ds>=1?'+':'')+Math.round(ds*100-100)+'%';$('mcpv').textContent=(ms>=1?'+':'')+Math.round(ms*100-100)+'%';$('blkv').textContent=`${sel} (${bt(sel)})`;
+ if(re){day=[];base=[];for(let b=1;b<=96;b++){day.push(solve(b,ds,ms,sell,false));base.push(solve(b,ds,ms,sell,true));}}
+ const c=day.reduce((a,r)=>a+r.cost,0),cb=base.reduce((a,r)=>a+r.cost,0),buy=day.reduce((a,r)=>a+r.use.iex,0)/4,sold=day.reduce((a,r)=>a+r.sold,0)/4;
+ $('kpis').innerHTML=[[`₹${fmt(c/100,2)} cr`,'day procurement cost'],[`₹${fmt(cb-c)} L`,`saved vs own-plants-first (${((cb-c)/cb*100).toFixed(1)}%)`],[`${fmt(buy)} MWh`,`bought · ${fmt(sold)} MWh sold`]].map(k=>`<div class="fact"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const r=day[sel-1];
+ $('mohead').textContent=`Merit order for block ${sel} (${bt(sel)}): ${fmt(r.D)} MW demand at MCP ₹${r.p.toFixed(2)}/kWh`;
+ const rows=SRC.map(s=>({...s,vc:s.ex?r.p:s.vc})).sort((a,b)=>(b.must|0)-(a.must|0)||a.vc-b.vc);
+ let soldLeft=r.sold;
+ $('mo').innerHTML=rows.map(s=>{const u=r.use[s.k],cp=r.cap[s.k];const ownSell=!s.ex&&!s.must&&s.vc<r.p&&$('sell').checked?Math.min(u,soldLeft):0;
+  let st=s.must?(cp>0?'Must-run':'No output'):u>=cp-.5&&cp>0?'Fully dispatched':u>0?'Partly dispatched':s.ex?'Not needed':'Backed down';
+  const w=cp?u/cp*100:0;return`<div class="mo"><span><b>${s.n}</b></span><span class="num">${s.vc.toFixed(2)}</span><span class="cap"><i style="width:${w}%;background:${s.c}"></i></span><span>${st} · ${fmt(u)}/${fmt(cp)} MW</span></div>`;}).join('')+(r.sold>0?`<p class="note" style="margin-top:10px">${fmt(r.sold)} MW of cheaper own generation is offered as a sell bid because MCP ₹${r.p.toFixed(2)} is above its variable cost.</p>`:'')+(r.short>0?`<p class="note" style="color:var(--red)">${fmt(r.short)} MW unmet: raise RTM purchase or plan load management.</p>`:'');
+ draw();};
+['dem','mcp','sell'].forEach(k=>$(k).addEventListener('input',()=>update(true)));$('blk').addEventListener('input',()=>update(false));
+$('legend').innerHTML=SRC.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')+'<span><i style="background:var(--ink);height:3px"></i>Demand forecast</span><span><i style="background:var(--blue);height:3px"></i>MCP (right axis)</span>';
+update(true);
+$('reqs').innerHTML=[
+ ['EPM-FR-11','Forecast demand for each of 96 blocks for D+1 to D+7 using weather, calendar and historical load; show MAPE per day','Forecasting','Utility planning practice'],
+ ['EPM-FR-14','Forecast DAM and RTM MCP per block from IEX, HPX and PXIL history; flag blocks where forecast exceeds ₹8/kWh','Forecasting','Exchange market data'],
+ ['EPM-FR-20','Build a merit order of all contracted sources by variable cost and despatch to meet forecast demand per block','Scheduling (MOD)','State MOD guidelines'],
+ ['EPM-FR-22','Generate purchase bids where MCP is below the marginal own source, and sell bids for surplus where MCP exceeds variable cost','Trading','Exchange bid formats'],
+ ['EPM-FR-31','Calculate deviation charges per block from scheduled vs actual drawl, using the rates and limits configured for the applicable DSM regulations','DSM accounting','CERC DSM regulations'],
+ ['EPM-FR-35','Dashboard: daily availability by source, procurement cost and exchange share, with drill-down to block level','Dashboards','User workshops'],
+ ['EPM-NFR-04','Ingest exchange results within 10 minutes of publication; keep 5 years of block-level history','Data','Ops requirement']].map(r=>`<tr>${['ID','Requirement','Area','Source / rule'].map((l,k)=>`<td data-l="${l}">${k?r[k]:'<b>'+r[k]+'</b>'}</td>`).join('')}</tr>`).join('');
+$('terms').innerHTML=[['DAM / RTM','Day-ahead and real-time electricity markets on the power exchanges'],['MCP / MCV','Market clearing price and volume for each block'],['MOD','Merit order despatch: run sources cheapest first'],['DSM','Deviation settlement: charges for drawing or injecting off schedule'],['Time block','15 minutes; 96 per day for schedules and settlement'],['DISCOM / SLDC','State distribution company / state load despatch centre']].map(t=>`<tr><td style="white-space:nowrap"><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('');
+}
+</script>
+</body></html>

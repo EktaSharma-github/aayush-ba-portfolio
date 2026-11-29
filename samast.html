@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAMAST Go-Live Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.chain::before{content:"";position:absolute;left:8%;right:8%;top:31px;height:10px;background:var(--blue);border-radius:5px}
+.mod{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0 4px;min-height:0;text-align:center;position:relative}
+.mod i{width:72px;height:72px;border-radius:50%;border:7px solid var(--blue);background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px}
+.mod[aria-pressed=true] i{background:var(--blue);color:#fff}
+.mod[aria-pressed=true]{background:none;color:var(--ink)}
+.mod span{font-size:14px;font-weight:700;line-height:1.2}
+.mdetail{border-left:6px solid var(--blue);padding-left:16px;margin-top:24px}
+.lanes{border-top:2px solid var(--ink)}
+.lane{display:grid;grid-template-columns:9em minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.lane>b{font-size:14px;padding:12px 8px 12px 0}
+.ls{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;align-items:center}
+.st{font-size:14px;padding:6px 10px;border-radius:6px;border:1.5px solid var(--rule)}
+.st.done{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+.st.now{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 22%,var(--bg));font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--rule);margin:8px 0}
+@media(max-width:760px){.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.chain::before{display:none}}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}.lane>b{padding-bottom:0}.mod i{width:60px;height:60px}}
+</style></head><body>
+<header class="band"><div class="wrap">
+  <a class="crumb" href="index.html">← Portfolio home</a>
+  <div class="top">
+    <div><h1>SAMAST for Punjab SLDC: through UAT, go-live and into production</h1>
+    <p class="lede">SAMAST is the scheduling, accounting, metering and settlement platform a state load despatch centre runs every day. I took it through UAT and go-live and now support it in production, as the link between the SLDC team and our developers and QA.</p></div>
+    <div class="facts">
+      <div class="fact"><b>6</b><span>modules in the settlement chain</span></div>
+      <div class="fact"><b>96</b><span>blocks scheduled and settled daily</span></div>
+      <div class="fact"><b>3</b><span>open access types handled</span></div>
+    </div>
+  </div>
+  <div class="chain" id="chain" role="group" aria-label="SAMAST modules"></div>
+  <div class="mdetail" id="mdetail" aria-live="polite"></div>
+</div></header>
+
+<section class="band sec" style="--c:var(--amber)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>Open access: one application from request to schedule</h2><p class="lede">A simplified short-term open access (STOA) flow of the kind I specified and tested. Step through it to see who acts at each stage.</p></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button id="next">Advance to next step</button><button id="back">Back</button><span id="stepnote" style="align-self:center;font-weight:600"></span></div>
+  <div class="lanes" id="lanes"></div>
+  <div class="scroll" style="margin-top:22px"><table class="stack"><thead><tr><th>Type</th><th>Typical use</th><th>What the system must check</th></tr></thead><tbody id="oa"></tbody></table></div>
+  <p class="note" style="margin-top:8px">Durations, timelines and fees follow the applicable state open access regulations and are configured in the system rather than hard-coded.</p>
+</div></section>
+
+<section class="band sec" style="--c:var(--green)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2 id="cuthead">Go-live cutover checklist</h2><p class="lede">The readiness list I ran before switching the SLDC over. Tick items to see the go / no-go call update.</p></div></div>
+  <div class="grid2">
+    <div id="checks"></div>
+    <div>
+      <div class="card"><h3 id="gonogo"></h3><div class="meter" id="meter"></div><p class="note" id="gonote" style="margin:0"></p></div>
+      <div class="card" style="margin-top:16px"><h3>After go-live: how enhancements flow</h3><ul class="tight"><li>SLDC users raise a need in a review meeting or by email</li><li>I write it up as a requirement with acceptance criteria and confirm it with them</li><li>Development and QA build and test it; I validate the delivery against the requirement</li><li>Demo to SLDC, release with release notes, monitor in production</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band sec"><div class="wrap">Skills shown: UAT management, go-live planning, production support, open access workflows, MIS requirements, stakeholder demos. Sample content; no client data. <a href="index.html">Back to portfolio</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MODS=[
+ ['S','Scheduling','Day-ahead and intraday schedules for every entity, revisions per block','Validated schedule revisions and block-level calculations during UAT; logged defects with reproducible cases.'],
+ ['M','Metering','Special energy meter data imported weekly and checked for gaps','Defined checks for missing or faulty meter data and the reports that flag them.'],
+ ['E','Energy accounting','Scheduled vs actual energy per entity, per block','Tested account outputs against manually prepared sample accounts before sign-off.'],
+ ['D','DSM accounting','Deviation charges from scheduled vs actual, as per DSM regulations','Translated DSM rules into test scenarios covering under- and over-drawal cases.'],
+ ['O','Open access','STOA, MTOA and LTOA applications, approvals and scheduling','Gathered and documented requirements for the application workflow and its approval steps.'],
+ ['R','MIS & reports','Daily, weekly and monthly reports for SLDC and management','Captured MIS and reporting requirements and validated each report against them before release.']];
+let mod=4;
+const rMod=()=>{$('chain').innerHTML=MODS.map((m,k)=>`<button class="mod" aria-pressed="${k===mod}" data-k="${k}"><i>${m[0]}</i><span>${m[1]}</span></button>`).join('');
+ const m=MODS[mod];$('mdetail').innerHTML=`<h3>${m[1]}</h3><p style="margin:0 0 6px">${m[2]}.</p><p style="margin:0"><b>My work:</b> ${m[3]}</p>`;};
+$('chain').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mod=+b.dataset.k;rMod();}});rMod();
+const STEPS=[['Applicant','Submit STOA application with quantum, period and route'],['System','Validate form, check fee and documents'],['SLDC','Scrutiny: check corridor availability and metering'],['DISCOM / STU','Give consent and confirm network capacity'],['SLDC','Approve and issue schedule'],['System','Include in schedules, energy and DSM accounts']];
+const LANES=['Applicant','System','SLDC','DISCOM / STU'];
+let step=2;
+const rFlow=()=>{$('lanes').innerHTML=LANES.map(l=>`<div class="lane"><b>${l}</b><div class="ls">${STEPS.map((s,k)=>s[0]===l?`<span class="st ${k<step?'done':k===step?'now':''}">${k+1}. ${s[1]}</span>`:'').join('')}</div></div>`).join('');
+ $('stepnote').textContent=step<STEPS.length?`Now: step ${step+1} of ${STEPS.length}, with ${STEPS[step][0]}`:'Complete: application scheduled and in the accounts';
+ $('next').disabled=step>=STEPS.length;$('back').disabled=step<=0;};
+$('next').addEventListener('click',()=>{step=Math.min(STEPS.length,step+1);rFlow();});$('back').addEventListener('click',()=>{step=Math.max(0,step-1);rFlow();});rFlow();
+$('oa').innerHTML=[['Short-term (STOA)','Day-ahead or short contracts, exchange trades','Corridor availability, metering, quick approval within the regulated timeline'],['Medium-term (MTOA)','Contracts over several months','Network capacity, agreements, payment security'],['Long-term (LTOA)','Multi-year power purchase agreements','System studies, connectivity, long-term capacity allocation']].map(r=>`<tr><td data-l="Type"><b>${r[0]}</b></td><td data-l="Typical use">${r[1]}</td><td data-l="Checks">${r[2]}</td></tr>`).join('');
+const CHECKS=[['UAT sign-off received from SLDC for all modules',1,1],['Critical and high defects closed and retested',1,1],['Master data migrated: entities, meters, contracts',1,1],['Parallel run: 7 days of accounts match the legacy process',1,1],['User accounts and roles set up; training completed',1,0],['Interfaces live: meter data import and exchange schedules',1,0],['Rollback plan agreed and tested',1,0],['Hypercare rota and support contacts shared',0,0]];
+const rChk=()=>{$('checks').innerHTML=CHECKS.map((c,k)=>`<label class="chk"><input type="checkbox" data-k="${k}" ${c[2]?'checked':''}><span>${c[0]}${c[1]?' <span class="tag" style="--c:var(--red)">blocker</span>':''}</span></label>`).join('');
+ const done=CHECKS.filter(c=>c[2]).length,blk=CHECKS.filter(c=>c[1]&&!c[2]).length;
+ $('meter').innerHTML=`<div style="width:${done/CHECKS.length*100}%;background:var(--green)"></div>`;
+ $('gonogo').textContent=blk?`No-go: ${blk} blocker${blk>1?'s':''} open`:done<CHECKS.length?'Go, with follow-ups':'Go for cutover';
+ $('gonote').textContent=`${done} of ${CHECKS.length} items complete`;};
+$('checks').addEventListener('change',e=>{const k=e.target.dataset.k;if(k!=null){CHECKS[k][2]=e.target.checked?1:0;rChk();}});rChk();
+}
+</script>
+</body></html>
