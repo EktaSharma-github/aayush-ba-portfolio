@@ -1,0 +1,12 @@
+# Repo-only files that should not be served as part of the website
+.git
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+netlify.toml
+vercel.json
+render.yaml
+README.md
+tools
+node_modules
