@@ -8,6 +8,7 @@ An interactive portfolio showing business analysis in the power & energy domain,
 - **automation.html** – Schedule validation automation (2 h → 5 min) and AI in the BA workflow; code in `tools/`
 - **samast.html** – SAMAST for an SLDC: module chain, open access portal workflow, DSM settlement calculator (engine adapted from dsm-2024-settlement-engine, CERC DSM 2024 + three amendments), go-live cutover checklist
 - **renewables.html** – Wind and solar asset monitoring dashboard, KPI definitions and alert rules
+- **resume.html** – resume viewer (PDF on desktop, page images on phones) with download; files in `resume/`
 - **index.html** – FreshBasket case study: discovery, As-Is/To-Be swimlanes, user stories, RICE prioritisation, UAT tracker
 - **ecommerce.html** – E-commerce web portal: annotated wireframe, SOW, requirements register, change control
 - **grocery.html** – Grocery delivery app: sprint burndowns, scrum cadence, feedback themes, gap analysis, API tests

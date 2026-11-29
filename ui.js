@@ -2,7 +2,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const page = (location.pathname.split('/').pop() || 'index.html').replace(/[?#].*$/, '') || 'index.html';
-  const LINKS = [['index.html#energy', 'Power & energy'], ['energy.html', 'EPM'], ['automation.html', 'Automation'], ['samast.html', 'SAMAST'], ['renewables.html', 'Renewables'], ['index.html#discover', 'Case study'], ['index.html#projects', 'Earlier work'], ['index.html#contact', 'Contact']];
+  const LINKS = [['index.html#energy', 'Power & energy'], ['energy.html', 'EPM'], ['automation.html', 'Automation'], ['samast.html', 'SAMAST'], ['renewables.html', 'Renewables'], ['index.html#discover', 'Case study'], ['index.html#projects', 'Earlier work'], ['index.html#contact', 'Contact'], ['resume.html', 'Resume']];
 
   // 1. Sticky glass nav
   const nav = document.createElement('nav');
@@ -17,7 +17,7 @@
   const foot = document.querySelector('footer.band');
   if (foot && !document.getElementById('contact')) {
     const c = document.createElement('section'); c.className = 'band contact'; c.id = 'contact';
-    c.innerHTML = `<div class="wrap cstrip"><div><span class="eyebrow" style="margin-bottom:12px">Contact</span><b>Like what you see? Let’s talk.</b><p class="note" style="margin:6px 0 0;color:#a3afcc">Aayush Bhasker · Business Analyst · Delhi, India</p></div><div class="chips"><a class="btn primary" href="mailto:aayush.bhasker11@gmail.com?subject=Business%20Analyst%20opportunity">Email aayush.bhasker11@gmail.com</a><a class="btn ghost" href="tel:+918310681682">Call +91 83106 81682</a></div></div>`;
+    c.innerHTML = `<div class="wrap cstrip"><div><span class="eyebrow" style="margin-bottom:12px">Contact</span><b>Like what you see? Let’s talk.</b><p class="note" style="margin:6px 0 0;color:#a3afcc">Aayush Bhasker · Business Analyst · Delhi, India</p></div><div class="chips"><a class="btn primary" href="mailto:aayush.bhasker11@gmail.com?subject=Business%20Analyst%20opportunity">Email aayush.bhasker11@gmail.com</a><a class="btn ghost" href="tel:+918310681682">Call +91 83106 81682</a><a class="btn ghost" href="resume.html">View resume</a></div></div>`;
     foot.before(c);
   }
   // Copy buttons

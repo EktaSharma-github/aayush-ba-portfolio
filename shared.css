@@ -47,6 +47,8 @@ h1:has(.role){font-size:clamp(38px,5.6vw,64px)}
 .links::-webkit-scrollbar{display:none}
 .links a{flex:none;color:#b9c3dd;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
 .links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.links a[href="resume.html"]{color:#fff;border:1px solid rgba(255,255,255,.22);margin-left:4px}
+.links a[href="resume.html"]:hover{background:var(--blue);border-color:var(--blue)}
 .links a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
 .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
 
