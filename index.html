@@ -73,10 +73,10 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
 .cpitch .who b{display:block;color:#fff;font-family:var(--display);font-size:17px}.cpitch .who span{font-size:13.5px;color:#a3afcc}
 @media(max-width:860px){.me{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}}
 @media(max-width:600px){.me{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}.me .facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-.agrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.agrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .astory h2{font-size:clamp(28px,3.4vw,42px)}
 .astory p{font-size:16.5px;line-height:1.7}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,36px)}
 .ways>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start;padding:14px;border-radius:14px;border:1px solid var(--rule);background:var(--card)}
 .ways i{grid-row:span 2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
 .ways i svg,.hob i svg{width:20px;height:20px}
@@ -90,6 +90,7 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
 .hob.c1 i{background:linear-gradient(135deg,#00b26a,#19c3e6)}.hob.c2 i{background:linear-gradient(135deg,#ff6a3d,#ffb400)}.hob.c3 i{background:linear-gradient(135deg,#f0383a,#ff7a59)}.hob.c4 i{background:linear-gradient(135deg,#2f6bff,#19c3e6)}
 .hob b{display:block;color:#fff;font-size:15.5px}.hob span{font-size:14px;color:#a9b4cf;line-height:1.5}
 @media(max-width:860px){.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head><body>
@@ -118,24 +119,26 @@ button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:va
   <div class="agrid">
     <div class="astory">
       <span class="tag" style="--c:var(--blue)">About me</span>
-      <h2 style="margin-top:12px">Calm under pressure, clear in every conversation.</h2>
-      <p class="lede">I’m a Business Analyst who likes turning messy problems into simple, clear decisions. In seven years I’ve moved from testing software to shaping it, and the biggest thing I’ve learnt is that good delivery is mostly good conversations: listening properly, asking the second question, and writing things down so nobody has to guess.</p>
-      <p>Teams tend to bring me the confusing work: a new regulation, a stuck requirement, a data mismatch nobody can explain. I stay calm, break it into pieces everyone understands, and keep people in the loop until it’s done. I enjoy helping others get unstuck, whether it’s a utility user in UAT or a junior BA writing their first BRD.</p>
-      <p>I keep learning, too. Power markets, CERC regulations, Python and AI tools are all things I picked up on the job and now use every day.</p>
-      <div class="ways">
-        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12 18a3 3 0 0 1-3-3"/><path d="M9 9a3 3 0 0 1 6 0"/></svg></i><b>Listen first</b><span>Understand the real need before writing a line.</span></div>
-        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></i><b>Explain simply</b><span>Clear documents, demos and updates for every audience.</span></div>
-        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></i><b>Own it end to end</b><span>From first workshop to go-live and support.</span></div>
-        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0M14 19a4.5 4.5 0 0 1 7 0"/></svg></i><b>Lift the team</b><span>Share what I know; make others’ work easier.</span></div>
-      </div>
+      <h2 style="margin-top:12px">Calm under pressure, curious about everything, easy to work with.</h2>
+      <p class="lede">I’m a Business Analyst who loves turning messy problems into simple, clear decisions, and I give my best to whatever I take on. In seven years I’ve grown from testing software to shaping it, and the biggest lesson has been that good delivery is mostly good conversations: listening properly, asking the second question, and writing things down so nobody has to guess.</p>
+      <p>I’m a people person. I pay attention to how others are feeling as much as to what they’re saying, so I can explain the same idea to a developer, a utility engineer or a senior manager in the way that works for each of them. Teams bring me the confusing work, like a new regulation, a stuck requirement or a data mismatch nobody can explain, because I stay calm, care about the details and keep going until it’s properly solved.</p>
+      <p>I learn fast and I enjoy it. When I joined 50 Hertz I picked up power markets, CERC regulations and Python on the job, and within months I’d automated a two-hour daily check down to five minutes. I’m always trying new technology, especially AI, and I love teaching what I learn: my MOD, DSM and scheduling flowcharts are now part of client training, and I’ve mentored a junior BA on requirements and AI-assisted work.</p>
     </div>
     <aside class="offclock">
       <h3>Off the clock</h3>
       <div class="hob c1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 4 6 6-9 9-3-3z"/><path d="m8 16-4 4"/><circle cx="6" cy="6" r="2.2"/></svg></i><div><b>Cricket</b><span>My favourite game to play. It taught me patience, teamwork and reading a situation before acting.</span></div></div>
       <div class="hob c2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></i><div><b>Singing Hindi songs</b><span>The quickest way I know to lift a room, at home or with the team.</span></div></div>
       <div class="hob c3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></i><div><b>Gym &amp; fitness</b><span>A steady routine that keeps me focused, disciplined and full of energy.</span></div></div>
-      <div class="hob c4"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg></i><div><b>Always learning</b><span>New tools, new domains, and better ways to use AI at work.</span></div></div>
+      <div class="hob c4"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></i><div><b>Tech &amp; AI tinkering</b><span>Trying new AI tools and gadgets, and finding ways to make everyday work faster.</span></div></div>
     </aside>
+  </div>
+  <div class="ways">
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></i><b>People first</b><span>Read the room, understand everyone, and build trust.</span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></i><b>Explain and teach</b><span>Clear documents, demos and training anyone can follow.</span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></i><b>Detail matters</b><span>Check the numbers, test the edge cases, close the gaps.</span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 10 8l4 6 2-3 4 9z"/><path d="M14 4h4v4"/></svg></i><b>Determined</b><span>Own it end to end and see it through to go-live.</span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/></svg></i><b>Quick learner</b><span>New domains, tools and tech, picked up fast and used well.</span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/></svg></i><b>Curious about AI</b><span>Always exploring new technology to work smarter.</span></div>
   </div>
 </div></section>
 
