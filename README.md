@@ -17,6 +17,8 @@ All product names and figures are representative samples recreated for this port
 
 `tools/validate_schedule.py` compares two 96-block net schedule files and writes an HTML report (Python standard library only; run `make_sample_data.py` first for sample inputs).
 
+After editing `shared.css`, `ui.js` or `dsm-engine.js`, run `python tools/bump_assets.py` so every page links the new version and browsers never mix fresh pages with a cached stylesheet.
+
 Plain HTML/CSS/JS with no build step, so any static host serves it as-is.
 
 ## Free hosting options

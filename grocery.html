@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shared.css?v=e3d7e918">
 <style>
 .cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .day{border:1px solid var(--rule);border-radius:6px;padding:6px;min-height:92px;font-size:13px;background:var(--bg)}
@@ -116,5 +116,5 @@ $('gaps').innerHTML=[['Slots','Shown at last step; 40% already full','Shown in c
 $('api').innerHTML=[['Status code','201 Created','Pass'],['Response time','< 400 ms','Pass'],['expiresInSec','= 600','Pass'],['Hold on full slot','409 Conflict','Pass'],['Expired token','401 Unauthorized','Pass'],['Same cart, second hold','Replaces first hold','Fail → BUG-212']].map(a=>`<tr><td data-l="Check">${a[0]}</td><td data-l="Expected">${a[1]}</td><td data-l="Result"><span class="tag" style="--c:${a[2]==='Pass'?'var(--green)':'var(--red)'}">${a[2]}</span></td></tr>`).join('');
 }
 </script>
-<script src="ui.js" defer></script>
+<script src="ui.js?v=deaaa358" defer></script>
 </body></html>

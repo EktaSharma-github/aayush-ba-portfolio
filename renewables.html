@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shared.css?v=e3d7e918">
 <style>
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
 .kpi{border-top:4px solid var(--c,var(--ink));padding-top:8px}
@@ -106,5 +106,5 @@ $('defs').innerHTML=[['CUF','Energy delivered ÷ (AC capacity × hours in period
 $('rules').innerHTML=[['AM-AL-01','Inverter output 0 for 2 consecutive blocks while irradiance > 200 W/m²','Solar','High','Site engineer, SMS + app'],['AM-AL-04','String current below 85% of peer average for 60 minutes','Solar','Medium','O&M dashboard'],['AM-AL-07','Turbine below 90% of power-curve output for 3 blocks at wind speed 5–12 m/s','Wind','Medium','O&M dashboard'],['AM-AL-09','Data not received from a device for 30 minutes','Both','High','Control room'],['AM-AL-12','Daily soiling index above 5%','Solar','Medium','Weekly report'],['AM-AL-15','Actual vs scheduled injection beyond the DSM VL1 limit (% of the WS denominator: X × available capacity + (1 − X) × schedule from 01-04-2026) for 2 consecutive blocks','Both','High','Scheduling desk / QCA']].map(r=>`<tr>${['ID','Rule','Applies to','Severity','Notify'].map((l,k)=>`<td data-l="${l}">${k===0?'<b>'+r[k]+'</b>':k===3?`<span class="tag" style="--c:${r[k]==='High'?'var(--red)':'var(--amber)'}">${r[k]}</span>`:r[k]}</td>`).join('')}</tr>`).join('');
 }
 </script>
-<script src="ui.js" defer></script>
+<script src="ui.js?v=deaaa358" defer></script>
 </body></html>
