@@ -21,6 +21,16 @@
 .st.now{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 22%,var(--bg));font-weight:700}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.dsm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dsm label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.dsm input,.dsm select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.vl{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:14px 0 6px;position:relative}
+.vl div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#111}
+.vl .mk{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--ink);border-radius:2px}
+.prio{counter-reset:p;list-style:none;padding:0;margin:0}
+.prio li{counter-increment:p;display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.prio li::before{content:counter(p);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--c) 22%,var(--bg));flex:none}
+@media(max-width:760px){.dsm{grid-template-columns:minmax(0,1fr)}}
 .meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--rule);margin:8px 0}
 @media(max-width:760px){.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.chain::before{display:none}}
 @media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}.lane>b{padding-bottom:0}.mod i{width:60px;height:60px}}
@@ -33,7 +43,7 @@
     <div class="facts">
       <div class="fact"><b>6</b><span>modules in the settlement chain</span></div>
       <div class="fact"><b>96</b><span>blocks scheduled and settled daily</span></div>
-      <div class="fact"><b>3</b><span>open access types handled</span></div>
+      <div class="fact"><b>4</b><span>open access types: STOA, MTOA, LTOA, green</span></div>
     </div>
   </div>
   <div class="chain" id="chain" role="group" aria-label="SAMAST modules"></div>
@@ -41,11 +51,30 @@
 </div></header>
 
 <section class="band sec" style="--c:var(--amber)"><div class="wrap">
-  <div class="head"><div class="dot"></div><div><h2>Open access: one application from request to schedule</h2><p class="lede">A simplified short-term open access (STOA) flow of the kind I specified and tested. Step through it to see who acts at each stage.</p></div></div>
+  <div class="head"><div class="dot"></div><div><h2>Open access: one application from request to schedule</h2><p class="lede">The short-term open access (STOA) flow on the SAMAST portal, as specified for intrastate entities. Step through it to see who acts at each stage.</p></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button id="next">Advance to next step</button><button id="back">Back</button><span id="stepnote" style="align-self:center;font-weight:600"></span></div>
   <div class="lanes" id="lanes"></div>
-  <div class="scroll" style="margin-top:22px"><table class="stack"><thead><tr><th>Type</th><th>Typical use</th><th>What the system must check</th></tr></thead><tbody id="oa"></tbody></table></div>
-  <p class="note" style="margin-top:8px">Durations, timelines and fees follow the applicable state open access regulations and are configured in the system rather than hard-coded.</p>
+  <div class="grid2" style="margin-top:22px">
+    <div><h3>Portal rules I wrote as requirements</h3><div class="scroll"><table class="stack"><thead><tr><th>Rule</th><th>Requirement</th></tr></thead><tbody id="oa"></tbody></table></div></div>
+    <div class="card" style="--c:var(--green)"><h3>Green Energy Open Access: allocation priority</h3><ol class="prio" id="prio"></ol><p class="note" style="margin:10px 0 0">Green applicants register on the GOAR portal first, then on the SLDC portal.</p></div>
+  </div>
+  <p class="note" style="margin-top:10px">Windows, fees and formats follow the applicable state open access regulations and are configured, not hard-coded.</p>
+</div></section>
+
+<section class="band sec" style="--c:var(--red)"><div class="wrap">
+  <div class="head"><div class="dot"></div><div><h2>DSM accounting: classify a deviation</h2><p class="lede">Deviation settlement charges entities for drawing or injecting off schedule. This checker applies the volume-limit logic I turned into test scenarios: enter a block and see which band it falls in and how the grid frequency changes the outcome.</p></div></div>
+  <div class="grid2">
+    <div class="card"><div class="dsm">
+      <div><label for="ent">Entity</label><select id="ent"><option value="gen">General seller (coal, gas)</option><option value="buy">Buyer (DISCOM)</option><option value="sol">Solar seller</option><option value="wnd">Wind seller</option></select></div>
+      <div><label for="sch">Schedule (MW)</label><input id="sch" type="number" inputmode="decimal" value="800" min="0"></div>
+      <div><label for="actl">Actual (MW)</label><input id="actl" type="number" inputmode="decimal" value="890" min="0"></div>
+      <div id="avcw"><label for="avc">Available capacity (MW)</label><input id="avc" type="number" inputmode="decimal" value="300" min="1"></div>
+      <div><label for="frq">Frequency (Hz)</label><input id="frq" type="number" step="0.01" value="50.08" min="49" max="51"></div>
+      <div><label for="per">RE limits for</label><select id="per"><option value="new">From 1 Apr 2026</option><option value="old">Until 31 Mar 2026</option></select></div>
+    </div></div>
+    <div><h3 id="dsmhead"></h3><div class="vl" id="vl"></div><p class="note" id="vlnote"></p><div id="dsmout"></div></div>
+  </div>
+  <p class="note" style="margin-top:12px">Simplified from the CERC DSM Regulations, 2024 for illustration; settlement rates and limits must be taken from the notified regulation and its amendments. For wind and solar, deviation % is measured against available capacity.</p>
 </div></section>
 
 <section class="band sec" style="--c:var(--green)"><div class="wrap">
@@ -66,23 +95,50 @@
 const $=id=>document.getElementById(id);
 const MODS=[
  ['S','Scheduling','Day-ahead and intraday schedules for every entity, revisions per block','Validated schedule revisions and block-level calculations during UAT; logged defects with reproducible cases.'],
- ['M','Metering','Special energy meter data imported weekly and checked for gaps','Defined checks for missing or faulty meter data and the reports that flag them.'],
+ ['M','Metering','Special energy meter (SEM) data at 15-minute resolution, checked for gaps','Defined checks for missing or faulty meter data and the reports that flag them.'],
  ['E','Energy accounting','Scheduled vs actual energy per entity, per block','Tested account outputs against manually prepared sample accounts before sign-off.'],
- ['D','DSM accounting','Deviation charges from scheduled vs actual, as per DSM regulations','Translated DSM rules into test scenarios covering under- and over-drawal cases.'],
- ['O','Open access','STOA, MTOA and LTOA applications, approvals and scheduling','Gathered and documented requirements for the application workflow and its approval steps.'],
+ ['D','DSM accounting','Deviation charges from scheduled vs actual per block, classified by volume limit and grid frequency','Translated DSM rules into test scenarios covering over- and under-drawal and injection across volume limits; try the checker below.'],
+ ['O','Open access','STOA, MTOA, LTOA and Green Energy Open Access applications, approvals and scheduling','Gathered and documented requirements for the application workflow and its approval steps.'],
  ['R','MIS & reports','Daily, weekly and monthly reports for SLDC and management','Captured MIS and reporting requirements and validated each report against them before release.']];
 let mod=4;
 const rMod=()=>{$('chain').innerHTML=MODS.map((m,k)=>`<button class="mod" aria-pressed="${k===mod}" data-k="${k}"><i>${m[0]}</i><span>${m[1]}</span></button>`).join('');
  const m=MODS[mod];$('mdetail').innerHTML=`<h3>${m[1]}</h3><p style="margin:0 0 6px">${m[2]}.</p><p style="margin:0"><b>My work:</b> ${m[3]}</p>`;};
 $('chain').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mod=+b.dataset.k;rMod();}});rMod();
-const STEPS=[['Applicant','Submit STOA application with quantum, period and route'],['System','Validate form, check fee and documents'],['SLDC','Scrutiny: check corridor availability and metering'],['DISCOM / STU','Give consent and confirm network capacity'],['SLDC','Approve and issue schedule'],['System','Include in schedules, energy and DSM accounts']];
-const LANES=['Applicant','System','SLDC','DISCOM / STU'];
-let step=2;
+const STEPS=[['Applicant','Register entity: incorporation, licence, NOC, financial and technical documents'],['SLDC','Verify documents and issue registration certificate'],['Applicant','File STOA application: quantum, period, forecasts, scheduling needs'],['Portal','Validate start date is 30 to 60 days ahead; take fee via payment gateway'],['SLDC','Initial verification'],['SLDC / STU','Technical evaluation: corridor, metering, network capacity'],['SLDC','Approve or reject; dashboard shows quantum, validity, conditions'],['Applicant + SLDC','Execute agreement; schedules flow into energy and DSM accounts']];
+const LANES=['Applicant','Portal','SLDC','SLDC / STU','Applicant + SLDC'];
+let step=4;
 const rFlow=()=>{$('lanes').innerHTML=LANES.map(l=>`<div class="lane"><b>${l}</b><div class="ls">${STEPS.map((s,k)=>s[0]===l?`<span class="st ${k<step?'done':k===step?'now':''}">${k+1}. ${s[1]}</span>`:'').join('')}</div></div>`).join('');
  $('stepnote').textContent=step<STEPS.length?`Now: step ${step+1} of ${STEPS.length}, with ${STEPS[step][0]}`:'Complete: application scheduled and in the accounts';
  $('next').disabled=step>=STEPS.length;$('back').disabled=step<=0;};
 $('next').addEventListener('click',()=>{step=Math.min(STEPS.length,step+1);rFlow();});$('back').addEventListener('click',()=>{step=Math.max(0,step-1);rFlow();});rFlow();
-$('oa').innerHTML=[['Short-term (STOA)','Day-ahead or short contracts, exchange trades','Corridor availability, metering, quick approval within the regulated timeline'],['Medium-term (MTOA)','Contracts over several months','Network capacity, agreements, payment security'],['Long-term (LTOA)','Multi-year power purchase agreements','System studies, connectivity, long-term capacity allocation']].map(r=>`<tr><td data-l="Type"><b>${r[0]}</b></td><td data-l="Typical use">${r[1]}</td><td data-l="Checks">${r[2]}</td></tr>`).join('');
+$('oa').innerHTML=[['Who can apply','DISCOMs, RE and conventional generators, open access consumers, and QCAs scheduling for RE clients'],['Application types','STOA, MTOA, LTOA and Green Energy Open Access'],['Date window','STOA start date restricted to 30–60 days after the application date'],['Payments','Gateway integration for application fees; SLDC charges handled outside the portal'],['Approval display','Status, approved quantum, validity, conditions, payment status and scheduling permissions']].map(r=>`<tr><td data-l="Rule"><b>${r[0]}</b></td><td data-l="Requirement">${r[1]}</td></tr>`).join('');
+$('prio').innerHTML=['Green long term','Normal long term','Green medium term','Normal medium term','Green short term','Normal short term'].map(t=>`<li>${t}</li>`).join('');
+const LIM={gen:{old:[10,null],new:[10,null],mw:[100]},buy:{old:[10,15],new:[10,15],mw:[100,200]},sol:{old:[10,15],new:[5,10]},wnd:{old:[15,20],new:[10,15]}};
+const NAMES={gen:'general seller',buy:'buyer',sol:'solar seller',wnd:'wind seller'};
+const dsm=()=>{const e=$('ent').value,S=+$('sch').value||0,A=+$('actl').value||0,f=+$('frq').value||50,re=e==='sol'||e==='wnd',avc=+$('avc').value||1,per=$('per').value;
+ $('avcw').hidden=!re;$('per').parentElement.hidden=!re;
+ const dev=A-S,base=re?avc:S,pct=base?Math.abs(dev)/base*100:0,L=LIM[e][per]||LIM[e].new;
+ let t1,t2;if(re){t1=L[0]/100*avc;t2=L[1]/100*avc;}else{t1=Math.min(L[0]/100*S,LIM[e].mw[0]);t2=L[1]?Math.min(L[1]/100*S,LIM[e].mw[1]):null;}
+ const ad=Math.abs(dev),band=ad<=t1?1:(t2==null||ad<=t2)?2:3;
+ const seller=e!=='buy',dir=dev===0?'On schedule':seller?(dev>0?'Over-injection':'Under-injection'):(dev>0?'Over-drawal':'Under-drawal');
+ const fz=f>=50.10||f<=49.85?'danger':f>50.05||f<49.90?'caution':'normal',hi=f>50;
+ const adds=seller?dev>0:dev<0;
+ const helps=dev===0?null:(hi?!adds:adds);
+ $('dsmhead').textContent=`${dir} of ${Math.abs(dev).toLocaleString('en-IN')} MW (${pct.toFixed(1)}% of ${re?'available capacity':'schedule'}): ${dev===0?'no deviation':'band VL'+band}`;
+ const max=Math.max(ad,t2||t1*1.6,t1*1.3)*1.15,pc=v=>Math.min(100,v/max*100);
+ const segs=[[t1,'VL1','color-mix(in srgb,var(--green) 55%,var(--bg))'],[t2==null?max:t2,t2==null?'Beyond VL1':'VL2','color-mix(in srgb,var(--amber) 70%,var(--bg))']];if(t2!=null)segs.push([max,'VL3','color-mix(in srgb,var(--red) 60%,var(--bg))']);
+ let prev=0;$('vl').innerHTML=segs.map(s=>{const w=pc(s[0])-pc(prev);prev=s[0];return`<div style="width:${w}%;background:${s[2]}">${w>8?s[1]:''}</div>`;}).join('')+`<span class="mk" style="left:calc(${pc(ad)}% - 2px)"></span>`;
+ $('vlnote').textContent=`VL1 up to ${t1.toFixed(0)} MW${t2!=null?`, VL2 up to ${t2.toFixed(0)} MW`:''}. ${re?`Limits for ${NAMES[e]}s: ${L[0]}% and ${L[1]}% of available capacity.`:e==='gen'?'Limit: 10% of schedule or 100 MW, whichever is smaller.':'Limits: 10% or 100 MW, then 15% or 200 MW, whichever is smaller.'}`;
+ const rate=e==='buy'?'normal rate (the higher of DAM and RTM price)':re?'contract rate':'reference charge rate';
+ const msgs=[];
+ if(dev===0)msgs.push('No deviation in this block.');
+ else{msgs.push(band===1?`Within VL1: settled at the ${rate}.`:`Beyond VL1: the excess attracts reduced payment or additional charges${band===3?', at the steepest rates for the largest deviations':''}.`);
+  const zone=`Frequency ${f.toFixed(2)} Hz is in the ${fz==='normal'?'normal band (49.90–50.05 Hz)':fz==='caution'?'caution zone':'danger zone'}`;
+  msgs.push(Math.abs(f-50)<.005?`${zone} at nominal 50 Hz, so the deviation neither helps nor hurts the grid.`:`${zone}; this deviation ${helps?'helps':'works against'} the grid, which ${helps?'softens':'tightens'} the outcome${fz!=='normal'&&!helps?', more so outside the normal band':''}.`);
+  if(seller&&dev>0&&band>1&&hi)msgs.push('Over-injection beyond VL1 while the grid already has excess power earns nothing for the excess.');
+  msgs.push(`Energy deviated in this 15-minute block: ${(ad/4).toFixed(1)} MWh.`);}
+ $('dsmout').innerHTML=msgs.map(m=>`<p style="margin:0 0 8px">${m}</p>`).join('');};
+['ent','sch','actl','avc','frq','per'].forEach(k=>$(k).addEventListener('input',dsm));dsm();
 const CHECKS=[['UAT sign-off received from SLDC for all modules',1,1],['Critical and high defects closed and retested',1,1],['Master data migrated: entities, meters, contracts',1,1],['Parallel run: 7 days of accounts match the legacy process',1,1],['User accounts and roles set up; training completed',1,0],['Interfaces live: meter data import and exchange schedules',1,0],['Rollback plan agreed and tested',1,0],['Hypercare rota and support contacts shared',0,0]];
 const rChk=()=>{$('checks').innerHTML=CHECKS.map((c,k)=>`<label class="chk"><input type="checkbox" data-k="${k}" ${c[2]?'checked':''}><span>${c[0]}${c[1]?' <span class="tag" style="--c:var(--red)">blocker</span>':''}</span></label>`).join('');
  const done=CHECKS.filter(c=>c[2]).length,blk=CHECKS.filter(c=>c[1]&&!c[2]).length;

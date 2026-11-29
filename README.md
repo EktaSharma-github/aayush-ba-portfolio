@@ -2,9 +2,9 @@
 
 An interactive portfolio showing business analysis in the power & energy domain, AI-assisted automation, and earlier e-commerce and QA work.
 
-- **energy.html** – Energy Portfolio Management: least-cost merit-order despatch simulator across 96 blocks, BRD-style requirements
+- **energy.html** – Energy Portfolio Management: merit order despatch simulator (URS, technical minimum, LL/UL price band, RE curtailment rules) across 96 blocks, BRD-style requirements, exchange timelines
 - **automation.html** – Schedule validation automation (2 h → 5 min) and AI in the BA workflow; code in `tools/`
-- **samast.html** – SAMAST for an SLDC: module chain, open access workflow, go-live cutover checklist
+- **samast.html** – SAMAST for an SLDC: module chain, open access portal workflow, DSM volume-limit checker, go-live cutover checklist
 - **renewables.html** – Wind and solar asset monitoring dashboard, KPI definitions and alert rules
 - **index.html** – FreshBasket case study: discovery, As-Is/To-Be swimlanes, user stories, RICE prioritisation, UAT tracker
 - **ecommerce.html** – E-commerce web portal: annotated wireframe, SOW, requirements register, change control
