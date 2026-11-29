@@ -1,0 +1,7 @@
+# Render Blueprint: free static site
+services:
+  - type: web
+    name: aayush-ba-portfolio
+    runtime: static
+    staticPublishPath: .
+    buildCommand: ""

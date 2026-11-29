@@ -15,4 +15,16 @@ All product names and figures are representative samples recreated for this port
 
 `tools/validate_schedule.py` compares two 96-block net schedule files and writes an HTML report (Python standard library only; run `make_sample_data.py` first for sample inputs).
 
-Plain HTML/CSS/JS with no build step. Served with GitHub Pages from the `main` branch root.
+Plain HTML/CSS/JS with no build step, so any static host serves it as-is.
+
+## Free hosting options
+
+| Host | How | Free URL |
+|---|---|---|
+| GitHub Pages | Settings → Pages → Deploy from branch `main`, folder `/` | `ektasharma-github.github.io/aayush-ba-portfolio` |
+| Cloudflare Pages | Workers & Pages → Create → Pages → Connect to Git → pick this repo; framework preset *None*, build command empty, output `/` | `<name>.pages.dev` |
+| Netlify | Add new site → Import from Git → this repo (reads `netlify.toml`), or drag the zip onto app.netlify.com/drop | `<name>.netlify.app` |
+| Vercel | Add New → Project → import this repo, framework *Other*, no build command (reads `vercel.json`) | `<name>.vercel.app` |
+| Render | New → Blueprint → this repo (reads `render.yaml`) | `<name>.onrender.com` |
+
+Git-connected hosts redeploy automatically on every push to `main`. `_headers` sets security and cache headers on Netlify and Cloudflare Pages; `vercel.json` does the same on Vercel.
