@@ -187,6 +187,7 @@ footer.band a{color:#8fb0ff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- responsive ---------- */
+@media(max-width:1200px){.links{gap:2px}.links a{padding:8px 9px;font-size:13.5px}.topnav .in{gap:12px}}
 @media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.top,.grid2,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.brand span{display:none}}
 @media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>.fact:last-child:nth-child(odd){grid-column:1/-1}.grid4{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left;flex:none}.hbar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}.topnav .in{gap:10px}.links a{padding:8px 10px;font-size:13px}}
