@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>E-commerce Portal Requirements</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
 .wf{border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-size:14px;overflow:hidden}
@@ -25,7 +26,8 @@ tr.on td{background:color-mix(in srgb,var(--blue) 10%,transparent)}
 <header class="band"><div class="wrap">
   <a class="crumb" href="index.html">← Portfolio home</a>
   <div class="top">
-    <div><h1>E-commerce web portal: from SOW to signed-off backlog</h1>
+    <div><span class="eyebrow">TRON Softech · Business Analyst</span>
+    <h1>E-commerce web portal: from SOW to signed-off backlog</h1>
     <p class="lede">As the client’s single point of contact I gathered requirements, drafted the SOW, mapped them onto wireframes and ran change control. Tap a numbered pin to see the requirement behind each part of the screen.</p></div>
     <div class="facts">
       <div class="fact"><b>24</b><span>functional requirements</span></div>
@@ -104,4 +106,5 @@ $('crs').innerHTML=[['CR-01','Add wishlist',4,'None, absorbed in sprint 6','Appr
 renderMods();renderReqs();renderDetail();
 }
 </script>
+<script src="ui.js" defer></script>
 </body></html>

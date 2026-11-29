@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Manual QA Test Pack</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -23,7 +24,8 @@ ol{margin:0 0 12px;padding-left:20px}
 <header class="band" style="--c:var(--red)"><div class="wrap">
   <a class="crumb" href="index.html">← Portfolio home</a>
   <div class="top">
-    <div><h1>Web app QA: a full manual test pack</h1>
+    <div><span class="eyebrow">TRON Softech · Manual Test Engineer</span>
+    <h1>Web app QA: a full manual test pack</h1>
     <p class="lede">My two years as a manual test engineer, shown as the artefacts I produced: test plan, cases, traceability, defect reports and weekly status. Tap a lifecycle state to see the defects in it.</p></div>
     <div class="facts" id="kpis"></div>
   </div>
@@ -105,4 +107,5 @@ const rtm=[['REQ-01 Login',1,1,0,1,1],['REQ-04 Profile',1,1,0,1,0],['REQ-07 Cart
 $('rtm').innerHTML=rtm.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(v=>`<td>${v?'<span class="ok" aria-label="covered">✓</span>':'<span class="note">–</span>'}</td>`).join('')}</tr>`).join('');
 }
 </script>
+<script src="ui.js" defer></script>
 </body></html>

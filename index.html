@@ -1,82 +1,58 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aayush Bhasker BA Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5a6270,#9aa3b2);--rule:light-dark(#e3e6eb,#262b34);--panel:light-dark(#f5f7fa,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
-h3{font-size:18px;margin:0 0 6px;font-weight:700}
-p{margin:0 0 12px;max-width:68ch}
-.lede{font-size:18px;color:var(--mute)}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:16px}
-.fact b{display:block;font-size:30px;font-weight:800;line-height:1}
-.fact span{font-size:14px;color:var(--mute)}
-.fig{position:relative;min-height:230px;margin-top:28px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+/* Home page: shared system from shared.css; the case-study metro line is the hero picture. Page-specific parts only below. */
+header.band .fig{min-height:240px;margin-top:36px;background:none;border:0}
 .fig a{cursor:pointer}
-.note{font-size:13px;color:var(--mute)}
-.sec{border-top:1px solid var(--rule)}
-.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
-.dot{flex:none;width:40px;height:40px;border-radius:50%;border:7px solid var(--c);background:var(--bg);margin-top:2px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink);white-space:nowrap}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px}
-td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig a circle{transition:r .2s}
+.fig a:hover circle{r:19}
+h1 .role{display:block;color:#9fb8ff;font-size:.62em;letter-spacing:-.015em;margin-top:6px}
 .lane{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid var(--rule)}
 .lane>div:first-child{font-weight:600;font-size:14px;padding:12px 8px 12px 0}
 .steps{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;align-items:center}
-.step{font-size:14px;padding:6px 10px;border-radius:6px;border:1.5px solid var(--rule);background:var(--bg)}
-.step.pain{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
-.step.new{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--bg))}
-.gherkin{font-size:14px;line-height:1.6;margin:10px 0 0;padding:12px;background:var(--bg);border-radius:6px;border:1px solid var(--rule)}
+.step{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+.step.pain{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.step.new{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--card))}
+.gherkin{font-size:14px;line-height:1.7;margin:12px 0 0;padding:14px;background:var(--panel);border-radius:12px;border:1px solid var(--rule);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
 .gherkin b{color:var(--blue)}
-input[type=range]{width:100%;accent-color:var(--amber);height:28px}
-.bar{height:10px;border-radius:5px;background:var(--amber)}
-.rice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--amber),#ff7a00);transition:width .5s var(--ease)}
+.rice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
 .rice label{font-size:14px;font-weight:600;display:block}
-select{font:inherit;font-size:16px;padding:8px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
-button{font:inherit;font-size:14px;font-weight:600;border-radius:6px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer}
-button:hover{border-color:var(--ink)}
-button.pass{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
-button.fail{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
-.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--rule);margin:8px 0}
-.dumb{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+button.pass,button.pass[aria-pressed=true]{border-color:var(--green);background:var(--green);color:#fff;box-shadow:0 6px 16px -8px var(--green)}
+button.fail,button.fail[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff;box-shadow:0 6px 16px -8px var(--red)}
+#tests td:not(:nth-child(2)){white-space:nowrap}
+.meter{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--rule);margin:10px 0}
+.meter div{transition:width .5s var(--ease)}
+.dumb{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .track{position:relative;height:20px}
-.track i{position:absolute;top:9px;height:3px;background:var(--green)}
-.track b{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
-a{color:var(--blue)}
-.plink{text-decoration:none;color:var(--ink);border-top:6px solid var(--c);display:block}
-.plink:hover{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c)}
-.plink b{color:var(--ink)}
+.track i{position:absolute;top:9px;height:3px;background:var(--green);border-radius:2px}
+.track b{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;margin-left:-7px;box-shadow:0 0 0 3px var(--bg)}
+.plink{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.plink::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.plink::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);opacity:0;transition:opacity .4s}
+.plink:hover{color:var(--ink);border-color:color-mix(in srgb,var(--c) 55%,var(--rule))}
+.plink:hover::after{opacity:1}
+.plink p{flex:1}
+.plink b{color:var(--ink);font-size:15px;display:inline-block;transition:transform .25s var(--ease),color .25s}
+.plink:hover b{transform:translateX(4px);color:var(--c)}
 .skills{display:flex;flex-wrap:wrap;gap:8px}
-.skills span{font-size:14px;padding:5px 10px;border:1px solid var(--rule);border-radius:99px}
-@media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.rice{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.lane{grid-template-columns:minmax(0,1fr)}.lane>div:first-child{padding-bottom:0}.dumb{grid-template-columns:100px minmax(0,1fr) 54px}.fig{min-height:520px}}
-@media(prefers-reduced-motion:no-preference){.tok{animation:ride 9s linear infinite}}
-@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.skills span{font-size:14px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--card);transition:border-color .2s,transform .2s}
+.skills span:hover{border-color:var(--blue);transform:translateY(-2px)}
+@media(max-width:860px){.rice{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}.lane>div:first-child{padding-bottom:0}.dumb{grid-template-columns:100px minmax(0,1fr) 54px}header.band .fig{min-height:520px}}
 </style>
 </head><body>
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <h1>Aayush Bhasker, Business Analyst</h1>
+      <span class="eyebrow">Business Analyst · Power &amp; Energy · AI-enabled delivery</span>
+      <h1>Aayush Bhasker<span class="role">Turning grid regulations into software that utilities run every day</span></h1>
       <p class="lede">Business Analyst in the power &amp; energy domain, using AI and Python to deliver faster. Below: my current work at 50 Hertz on state utility platforms, then an end-to-end case study that walks every station of my BA practice. Pune, India.</p>
+      <div class="ctas"><a class="btn primary" href="#energy">Explore power &amp; energy work</a><a class="btn ghost" href="https://github.com/EktaSharma-github/aayush-ba-portfolio">View code on GitHub</a></div>
     </div>
     <div class="facts">
       <div class="fact"><b>7+ yrs</b><span>in IT: 5+ as a BA, 2 in QA</span></div>
@@ -205,6 +181,8 @@ a{color:var(--blue)}
   </div>
 </div></section>
 
+<footer class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center"><span><b style="color:#fff;font-family:var(--display)">Aayush Bhasker</b> · Business Analyst · Pune, India</span><span><a href="energy.html">EPM</a> · <a href="automation.html">Automation</a> · <a href="samast.html">SAMAST</a> · <a href="renewables.html">Renewables</a> · <a href="https://github.com/EktaSharma-github/aayush-ba-portfolio">Source on GitHub</a></span></div></footer>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -287,4 +265,5 @@ $('methods').innerHTML=['BRD & FRS','Requirement understanding docs','Regulatory
 }
 </script>
 
+<script src="ui.js" defer></script>
 </body></html>

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SAMAST Go-Live Delivery</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
 .chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
@@ -10,6 +11,10 @@
 .mod i{width:72px;height:72px;border-radius:50%;border:7px solid var(--blue);background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px}
 .mod[aria-pressed=true] i{background:var(--blue);color:#fff}
 .mod[aria-pressed=true]{background:none;color:var(--ink)}
+.mod,.mod:hover,.mod[aria-pressed=true]{box-shadow:none;border:0;background:none}
+.mod i{transition:background .25s,transform .25s var(--ease),box-shadow .25s}
+.mod:hover i{transform:scale(1.08)}
+.mod[aria-pressed=true] i{box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 25%,transparent),0 0 28px -4px var(--blue)}
 .mod span{font-size:14px;font-weight:700;line-height:1.2}
 .mdetail{border-left:6px solid var(--blue);padding-left:16px;margin-top:24px}
 .lanes{border-top:2px solid var(--ink)}
@@ -39,7 +44,8 @@
 <header class="band"><div class="wrap">
   <a class="crumb" href="index.html">← Portfolio home</a>
   <div class="top">
-    <div><h1>SAMAST for Punjab SLDC: through UAT, go-live and into production</h1>
+    <div><span class="eyebrow">50 Hertz · Punjab SLDC</span>
+    <h1>SAMAST for Punjab SLDC: through UAT, go-live and into production</h1>
     <p class="lede">SAMAST is the scheduling, accounting, metering and settlement platform a state load despatch centre runs every day. I took it through UAT and go-live and now support it in production, as the link between the SLDC team and our developers and QA.</p></div>
     <div class="facts">
       <div class="fact"><b>6</b><span>modules in the settlement chain</span></div>
@@ -148,4 +154,5 @@ const rChk=()=>{$('checks').innerHTML=CHECKS.map((c,k)=>`<label class="chk"><inp
 $('checks').addEventListener('change',e=>{const k=e.target.dataset.k;if(k!=null){CHECKS[k][2]=e.target.checked?1:0;rChk();}});rChk();
 }
 </script>
+<script src="ui.js" defer></script>
 </body></html>

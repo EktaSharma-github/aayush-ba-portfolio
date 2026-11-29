@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grocery App Sprint Delivery</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
 .cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
@@ -16,7 +17,8 @@ pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;paddi
 <header class="band" style="--c:var(--green)"><div class="wrap">
   <a class="crumb" href="index.html">← Portfolio home</a>
   <div class="top">
-    <div><h1>Grocery delivery app: running the sprint, closing the gaps</h1>
+    <div><span class="eyebrow">TRON Softech · Business Analyst</span>
+    <h1>Grocery delivery app: running the sprint, closing the gaps</h1>
     <p class="lede">I ran every scrum ceremony, tested features end to end (functional, API, UAT and regression) and turned Hotjar and interview feedback into backlog changes.</p></div>
     <div class="facts" id="kpis"></div>
   </div>
@@ -105,4 +107,5 @@ $('gaps').innerHTML=[['Slots','Shown at last step; 40% already full','Shown in c
 $('api').innerHTML=[['Status code','201 Created','Pass'],['Response time','< 400 ms','Pass'],['expiresInSec','= 600','Pass'],['Hold on full slot','409 Conflict','Pass'],['Expired token','401 Unauthorized','Pass'],['Same cart, second hold','Replaces first hold','Fail → BUG-212']].map(a=>`<tr><td data-l="Check">${a[0]}</td><td data-l="Expected">${a[1]}</td><td data-l="Result"><span class="tag" style="--c:${a[2]==='Pass'?'var(--green)':'var(--red)'}">${a[2]}</span></td></tr>`).join('');
 }
 </script>
+<script src="ui.js" defer></script>
 </body></html>

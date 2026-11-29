@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Energy Portfolio Management</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
-.ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:16px;align-items:end;margin:24px 0 8px}
-.ctrl label{font-size:14px;font-weight:600;display:block}
+.ctrl{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:16px;align-items:end;margin:24px 0 8px}
+.ctrl label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+#mode{flex-wrap:nowrap}
 input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -26,7 +28,8 @@ ol.log li span{display:block;font-size:14px;color:var(--mute)}
 <header class="band"><div class="wrap">
   <a class="crumb" href="index.html">← Portfolio home</a>
   <div class="top">
-    <div><h1>Energy Portfolio Management: merit order despatch, block by block</h1>
+    <div><span class="eyebrow">50 Hertz · Bihar, Chhattisgarh & Goa DISCOMs</span>
+    <h1>Energy Portfolio Management: merit order despatch, block by block</h1>
     <p class="lede">At 50 Hertz I define requirements for EPM, the SaaS platform DISCOMs use to forecast demand and exchange prices and to plan procurement for each of the day’s 96 blocks. This simulator runs the MOD procedure I document: replace costly power using the forecast price band first, then close the demand–supply gap.</p></div>
     <div class="facts" id="kpis"></div>
   </div>
@@ -184,4 +187,5 @@ $('reqs').innerHTML=[
 $('terms').innerHTML=[['ISGS / SGS','Inter-state (central) and state generating stations'],['Entitlement / URS','A DISCOM’s share of an ISGS, and the part it has not requisitioned'],['DC / MTL','Declared capability, and minimum technical limit (55% of MCR)'],['MCP / MCV','Market clearing price and volume per block'],['MOD','Merit order despatch: cheapest sources first'],['DSM','Deviation settlement: charges for drawing or injecting off schedule']].map(t=>`<tr><td style="white-space:nowrap"><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('');
 }
 </script>
+<script src="ui.js" defer></script>
 </body></html>

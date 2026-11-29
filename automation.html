@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Schedule Validation Automation</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
 .tl{margin-top:26px}
@@ -23,7 +24,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <header class="band"><div class="wrap">
   <a class="crumb" href="index.html">← Portfolio home</a>
   <div class="top">
-    <div><h1>Automating a 2-hour daily check down to 5 minutes</h1>
+    <div><span class="eyebrow">50 Hertz · Python + AI automation</span>
+    <h1>Automating a 2-hour daily check down to 5 minutes</h1>
     <p class="lede">Every day the Chhattisgarh RLDC net schedule in EPM had to be checked against the source file on the RLDC FTP server, block by block, before anyone could rely on it. I built a Python and AI-assisted tool that fetches both, compares them and writes the report.</p></div>
     <div class="facts">
       <div class="fact"><b>96%</b><span>less time on the daily check</span></div>
@@ -100,4 +102,5 @@ render();
 $('ai').innerHTML=[['BRDs, user stories, release notes','First drafts from my workshop notes, consistency checks across documents','Every requirement traced back to a stakeholder or regulation; reviewed with the client'],['Regulation analysis','Summarise CERC and state orders, list clauses that change system logic','Clauses read in the original; logic confirmed with domain leads'],['Data cleaning & validation','Write and debug Python for MongoDB and CSV data preparation','Spot-checks against source data; scripts kept in version control'],['Mockups & prototypes','Quick clickable screens to validate requirements early','Walked through with users before anything goes to development'],['Flowcharts for training','Structure MOD, DSM and scheduling processes into clear steps','Checked against regulations and the live system']].map(r=>`<tr><td data-l="Task"><b>${r[0]}</b></td><td data-l="How AI helps">${r[1]}</td><td data-l="My check">${r[2]}</td></tr>`).join('');
 }
 </script>
+<script src="ui.js" defer></script>
 </body></html>
